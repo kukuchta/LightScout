@@ -621,6 +621,8 @@ public final class HomeFragment extends Fragment {
         }
         if (change == BannerChange.INITIAL || change == BannerChange.ANNOUNCE) {
             banner.setText(HomeCopy.chipText(b.kind()));
+            int spoken = HomeCopy.chipDescription(b.kind());
+            banner.setContentDescription(spoken == 0 ? null : getString(spoken));
         }
         styleChip(banner, tierOf(b.kind()));
         banner.setVisibility(View.VISIBLE);
@@ -1052,7 +1054,7 @@ public final class HomeFragment extends Fragment {
         if (s.iob() == null) {
             iob.setVisibility(View.GONE);
         } else {
-            iob.setText(getString(R.string.s01_iob, s.iob()));
+            iob.setText(getString(R.string.s01_iob, Formatters.decimalText(requireContext(), s.iob())));
             iob.setVisibility(View.VISIBLE);
         }
 
@@ -1132,7 +1134,8 @@ public final class HomeFragment extends Fragment {
                 getString(R.string.s01_status_a11y), getString(R.string.s01_status_a11y_range),
                 getString(R.string.s01_status_a11y_iob), s.sgv(), range == 0 ? null : getString(range),
                 Formatters.trendWords(requireContext(), s.trend()),
-                Formatters.readingAgeSpoken(requireContext(), s.age()), s.iob(), deltaText(s));
+                Formatters.readingAgeSpoken(requireContext(), s.age()),
+                Formatters.decimalText(requireContext(), s.iob()), deltaText(s));
     }
 
     private String deltaText(HomeUiState s) {

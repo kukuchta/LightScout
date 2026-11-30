@@ -4,5 +4,5 @@
     <string name="s11_channel_alarms">Alarmy</string>
     <string name="s10_channel_monitoring">Monitorowanie</string>
     <string name="s11_channel_reminders">Przypomnienia</string>
-    <string name="s11_channel_pump_alerts">Alarmy pompy</string>
+    <string name="s11_channel_pump_alerts">Alerty pompy</string>
 </resources>

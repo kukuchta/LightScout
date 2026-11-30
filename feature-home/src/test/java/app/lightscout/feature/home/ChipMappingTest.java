@@ -40,6 +40,16 @@ public class ChipMappingTest {
     }
 
     @Test
+    public void chipDescriptionIsTheFullBannerTextOnlyForAlarmOffChips() {
+        Set<BannerKind> spoken = EnumSet.of(BannerKind.ALARMS_OFF, BannerKind.LOW_ALARM_OFF,
+                BannerKind.HIGH_ALARM_OFF, BannerKind.LOW_HIGH_ALARMS_OFF);
+        for (BannerKind kind : BannerKind.values()) {
+            int expected = spoken.contains(kind) ? HomeCopy.bannerText(kind) : 0;
+            assertEquals(kind.name(), expected, HomeCopy.chipDescription(kind));
+        }
+    }
+
+    @Test
     public void tiersFollowTheApprovedColours() {
         assertEquals(HomeFragment.ChipTier.CAUTION, HomeFragment.tierOf(BannerKind.LOW_ALARM_OFF));
         assertEquals(HomeFragment.ChipTier.CAUTION, HomeFragment.tierOf(BannerKind.HIGH_ALARM_OFF));

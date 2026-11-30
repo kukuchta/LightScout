@@ -7,6 +7,7 @@ import android.text.Spanned;
 import android.text.format.DateFormat;
 import android.text.style.TtsSpan;
 
+import java.text.DecimalFormatSymbols;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -185,7 +186,30 @@ public final class Formatters {
      * @return the text
      */
     public static String insulin(Context c, int centi) {
-        return ValueText.withUnit(ValueText.insulinNumber(centi), c.getString(R.string.s02_suffix_u));
+        return ValueText.withUnit(ValueText.insulinNumber(centi, decimalSeparator(c)),
+                c.getString(R.string.s02_suffix_u));
+    }
+
+    /**
+     * Decimal separator of the resource locale (the language the UI is shown in).
+     *
+     * @param c context
+     * @return the separator character
+     */
+    static char decimalSeparator(Context c) {
+        Locale locale = c.getResources().getConfiguration().getLocales().get(0);
+        return DecimalFormatSymbols.getInstance(locale).getDecimalSeparator();
+    }
+
+    /**
+     * Shows a number built with {@code .} (model text such as "1.5") with the decimal separator of the UI locale.
+     *
+     * @param c      context
+     * @param dotted number text with {@code .} as the decimal separator, or {@code null}
+     * @return the localised text, {@code null} if the input is {@code null}
+     */
+    public static String decimalText(Context c, String dotted) {
+        return dotted == null ? null : dotted.replace('.', decimalSeparator(c));
     }
 
     /**
@@ -197,7 +221,8 @@ public final class Formatters {
      * @return the text
      */
     public static String insulinMilli(Context c, long milli) {
-        return ValueText.withUnit(ValueText.insulinMilliNumber(milli), c.getString(R.string.s02_suffix_u));
+        return ValueText.withUnit(ValueText.insulinMilliNumber(milli, decimalSeparator(c)),
+                c.getString(R.string.s02_suffix_u));
     }
 
     /**
@@ -211,7 +236,8 @@ public final class Formatters {
      * @return the value text
      */
     public static String entryValue(Context c, Entry e) {
-        return ValueText.entryValue(e, c.getString(R.string.s02_suffix_g), c.getString(R.string.s02_suffix_u));
+        return ValueText.entryValue(e, c.getString(R.string.s02_suffix_g), c.getString(R.string.s02_suffix_u),
+                decimalSeparator(c));
     }
 
     private static String minutes(Resources r, long n) {

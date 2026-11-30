@@ -19,11 +19,11 @@
     <string name="trend_double_up">szybko rośnie</string>
     <string name="trend_single_up">rośnie</string>
     <string name="trend_forty_five_up">powoli rośnie</string>
-    <string name="trend_flat">stabilny</string>
+    <string name="trend_flat">stabilnie</string>
     <string name="trend_forty_five_down">powoli spada</string>
     <string name="trend_single_down">spada</string>
     <string name="trend_double_down">szybko spada</string>
-    <string name="trend_unknown">trend nieznany</string>
+    <string name="trend_unknown">nieznany trend</string>
 
     <!-- Time labels (CP-00A §5.3: s02_time_formats; R-82). -->
     <string name="fmt_time_today">Dzisiaj %1$s</string>
@@ -52,7 +52,7 @@
     <!-- Value units (DESIGN §17; Q-54: defined here, CP-13 / CP-17 reuse them). Number + space + suffix (R-82). -->
     <string name="s02_suffix_mgdl">mg/dL</string>
     <string name="s02_suffix_g">g</string>
-    <string name="s02_suffix_u">U</string>
+    <string name="s02_suffix_u">j.</string>
     <string name="s04_value_mgdl">%1$d mg/dL</string>
 
     <!-- Snackbar for UiMessage.CONNECTION_SAVED (A-S06-3; CP-00A R-12, R-38), shown by the receiving screen (S-01,

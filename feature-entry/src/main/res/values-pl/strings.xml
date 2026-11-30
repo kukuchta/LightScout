@@ -14,7 +14,7 @@
     <!-- Helper under the value field: the allowed range (R-91; same limits as the validation messages). -->
     <string name="s02_range_bg">20–600 mg/dL</string>
     <string name="s02_range_carbs">1–250 g</string>
-    <string name="s02_range_bolus">0.025–25 U</string>
+    <string name="s02_range_bolus">0,025–25 j.</string>
 
     <!-- C-S02-01 / C-S02-02 / C-S02-03 -->
     <string name="s02_title_new">Nowy wpis</string>
@@ -39,18 +39,18 @@
 
     <!-- C-S02-06 / C-S02-07 (§5.3: s02_value_a11y + a11y_unit_*) -->
     <string name="s02_value_a11y">%1$s, %2$s</string>
-    <string name="a11y_unit_mgdl">miligramów na decylitr</string>
-    <string name="a11y_unit_g">gramów</string>
-    <string name="a11y_unit_u">jednostek</string>
+    <string name="a11y_unit_mgdl">miligramy na decylitr</string>
+    <string name="a11y_unit_g">gramy</string>
+    <string name="a11y_unit_u">jednostki</string>
     <string name="s02_bolus_helper">Zapisuje bolus podany poza pompą. LightScout nigdy nie podaje insuliny.</string>
 
     <!-- C-S02-08 -->
     <string name="s02_time_label">Czas</string>
     <string name="s02_picker_date_title">Wybierz datę</string>
-    <string name="s02_picker_time_title">Wybierz czas</string>
+    <string name="s02_picker_time_title">Wybierz godzinę</string>
     <string name="s02_time_now">Teraz</string>
-    <string name="s02_time_now_cd">Ustaw czas na teraz</string>
-    <string name="s02_time_a11y">Czas, %1$s, przycisk, dotknij dwukrotnie, aby zmienić</string>
+    <string name="s02_time_now_cd">Ustaw bieżący czas</string>
+    <string name="s02_time_a11y">Czas, %1$s, przycisk, kliknij dwukrotnie, aby zmienić</string>
 
     <!-- C-S02-10 (§5.3 derived keys; DCR-04.5) and the M-6 source labels (DCR-04.4) -->
     <string name="s02_similar_entry_earlier">Podobny wpis %1$d min wcześniej: %2$s (%3$s)</string>
@@ -62,7 +62,7 @@
     <!-- C-S02-12 / C-S02-13 -->
     <string name="s02_delete_entry">Usuń wpis</string>
     <string name="s02_delete_dialog_title">Usunąć ten wpis?</string>
-    <string name="s02_delete_dialog_body">Zostanie usunięty z Nightscout.</string>
+    <string name="s02_delete_dialog_body">Wpis zostanie usunięty z Nightscout.</string>
     <string name="s02_delete_dialog_cancel">Anuluj</string>
     <string name="s02_delete_dialog_confirm">Usuń</string>
 
@@ -75,13 +75,13 @@
     <!-- Validations (DS:A-18, DS:A-19) -->
     <string name="s02_helper_choose_type">Wybierz, co zapisać</string>
     <string name="s02_error_bg_range">Wpisz wartość od 20 do 600</string>
-    <string name="s02_error_carbs_range">Wpisz od 1 do 250 g</string>
-    <string name="s02_error_bolus_range">Wpisz od 0.025 do 25 U</string>
+    <string name="s02_error_carbs_range">Wpisz wartość od 1 do 250 g</string>
+    <string name="s02_error_bolus_range">Wpisz wartość od 0,025 do 25 j.</string>
     <string name="s02_error_time_future">Czas nie może być w przyszłości</string>
-    <string name="s02_error_time_too_old">Czas nie może być sprzed ponad 7 dni</string>
+    <string name="s02_error_time_too_old">Wybierz czas z ostatnich 7 dni</string>
 
     <!-- C-S02-11 (R-51; DCR-04.1) -->
-    <string name="s02_offline_create">Brak połączenia z internetem — nie można teraz zapisać tego wpisu. Zapisz go później z właściwym czasem.</string>
+    <string name="s02_offline_create">Brak połączenia z internetem — nie można teraz zapisać tego wpisu. Dodaj go później i ustaw właściwy czas.</string>
     <string name="s02_offline_edit">Brak połączenia z internetem — nie można teraz zapisać zmian.</string>
     <string name="s02_error_ns_not_responding">Nie udało się zapisać — Nightscout nie odpowiada. Spróbuj ponownie.</string>
     <string name="s02_error_token_rejected">Nie udało się zapisać — Nightscout odrzucił token dostępu.</string>

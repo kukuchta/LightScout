@@ -12,19 +12,19 @@
     <string name="s05_bullet_1">LightScout nie jest wyrobem medycznym. Pokazuje dane z Twojego Nightscout i nie zastępuje zaleceń zespołu diabetologicznego.</string>
     <string name="s05_bullet_2">Alarmy LightScout to dodatkowa warstwa ochrony. Pozostaw włączone alarmy w pompie i sensorze.</string>
     <string name="s05_bullet_3">LightScout nigdy nie podaje insuliny. Zapisany bolus to tylko notatka w Nightscout.</string>
-    <string name="s05_bullet_4">Odczyty mogą się opóźniać lub nie docierać, gdy wystąpi problem z telefonem, internetem, Nightscout lub uploaderem.</string>
+    <string name="s05_bullet_4">Odczyty mogą się opóźniać lub nie docierać, gdy wystąpi problem z telefonem, internetem, Nightscout lub uploaderem (aplikacją wysyłającą dane do Nightscout).</string>
     <string name="s05_bullet_5">Korzystasz z LightScout na własne ryzyko.</string>
-    <string name="s05_acknowledge">Przeczytałem(-am) i rozumiem</string>
+    <string name="s05_acknowledge">Rozumiem powyższe informacje</string>
     <string name="s05_continue">Kontynuuj</string>
     <string name="s05_helper_tick">Zaznacz pole, aby kontynuować</string>
-    <string name="s05_continue_disabled_a11y">Kontynuuj, wyłączone. Zaznacz pole, aby kontynuować</string>
+    <string name="s05_continue_disabled_a11y">Kontynuuj, nieaktywny. Zaznacz pole, aby kontynuować</string>
 
     <!-- S-06 Nightscout connection -->
     <string name="s06_title_onboarding">Połącz z Nightscout</string>
     <string name="s06_title_edit">Połączenie z Nightscout</string>
     <string name="s06_url_label">Adres Nightscout</string>
     <string name="s06_token_label">Token dostępu</string>
-    <string name="s06_token_helper">Utwórz token w Nightscout (Admin tools → Subjects) z rolą readable oraz rolą pozwalającą tworzyć, aktualizować i usuwać zabiegi (treatments).</string>
+    <string name="s06_token_helper">Utwórz token w Nightscout (Admin tools → Subjects) z rolą readable (odczyt danych) oraz rolą z uprawnieniem do tworzenia, edytowania i usuwania wpisów (treatments).</string>
     <string name="s06_token_show_cd">Pokaż token</string>
     <string name="s06_token_hide_cd">Ukryj token</string>
     <string name="s06_token_reenter">Ze względów bezpieczeństwa wpisz token ponownie</string>
@@ -32,7 +32,7 @@
     <string name="s06_check_version">Wersja %1$s</string>
     <string name="s06_check_read">Można odczytywać dane</string>
     <string name="s06_check_write">Można zapisywać wpisy</string>
-    <string name="s06_check_done_a11y">%1$s, gotowe</string>
+    <string name="s06_check_done_a11y">%1$s, sprawdzono</string>
     <string name="s06_check_failed_a11y">%1$s, niepowodzenie: %2$s</string>
     <string name="s06_connect">Połącz</string>
     <string name="s06_continue">Kontynuuj</string>
@@ -42,17 +42,17 @@
     <string name="s06_discard_keep_editing">Edytuj dalej</string>
     <string name="s06_discard_confirm">Odrzuć</string>
     <string name="s06_helper_empty">Wpisz adres i token, aby się połączyć</string>
-    <string name="s06_offline">Brak połączenia z internetem — połącz się, gdy będziesz online.</string>
+    <string name="s06_offline">Brak połączenia z internetem — połącz się, gdy internet będzie dostępny.</string>
     <string name="s06_error_url_required">Wpisz adres Nightscout</string>
     <string name="s06_error_url_https">Użyj adresu https://</string>
     <string name="s06_error_url_invalid">To nie wygląda na adres internetowy</string>
     <string name="s06_error_token_required">Wpisz token dostępu</string>
     <string name="s06_error_unreachable">Nie można połączyć się z tym adresem. Sprawdź go oraz połączenie z internetem.</string>
     <string name="s06_error_not_nightscout">Ten adres nie wygląda na Nightscout.</string>
-    <string name="s06_error_version">Nightscout %1$s jest za stary. Wymagana jest wersja 15.0.9 lub nowsza.</string>
+    <string name="s06_error_version">Wersja Nightscout %1$s jest za stara. Wymagana jest wersja 15.0.9 lub nowsza.</string>
     <string name="s06_error_token_rejected">Nightscout odrzucił ten token.</string>
     <string name="s06_error_no_read">Ten token nie może odczytywać danych. Nadaj mu rolę readable w Nightscout.</string>
-    <string name="s06_error_no_write">Ten token nie może zapisywać, edytować ani usuwać wpisów. Nadaj mu rolę pozwalającą tworzyć, aktualizować i usuwać zabiegi (treatments).</string>
+    <string name="s06_error_no_write">Ten token nie może zapisywać, edytować ani usuwać wpisów. Nadaj mu w Nightscout rolę z uprawnieniem do tworzenia, edytowania i usuwania wpisów (treatments).</string>
 
     <!-- S-07 Alarm readiness -->
     <string name="s07_title">Gotowość alarmów</string>
@@ -65,10 +65,10 @@
     <string name="s07_item_battery">Optymalizacja baterii</string>
     <string name="s07_item_battery_rationale">Zapobiega wstrzymywaniu LightScout w tle przez Androida.</string>
     <string name="s07_item_exact_alarm">Alarmy i przypomnienia</string>
-    <string name="s07_item_exact_alarm_rationale">Pozwala LightScout sprawdzać swoje działanie punktualnie, także w nocy.</string>
+    <string name="s07_item_exact_alarm_rationale">Pozwala LightScout sprawdzać swoje działanie o czasie, także w nocy.</string>
     <string name="s07_item_manufacturer">Ustawienia producenta</string>
     <string name="s07_item_manufacturer_rationale">Niektóre telefony i tak zatrzymują aplikacje w tle. Wykonaj kroki dla swojego telefonu.</string>
-    <string name="s07_item_alarm_channel">Powiadomienia alarmów</string>
+    <string name="s07_item_alarm_channel">Powiadomienia alarmowe</string>
     <string name="s07_item_alarm_channel_rationale">Pozwala alarmom wydawać dźwięk i pojawiać się na ekranie blokady.</string>
     <string name="s07_action_allow">Zezwól</string>
     <string name="s07_action_open_settings">Otwórz ustawienia</string>
@@ -96,9 +96,9 @@
     <string name="s08_mfr_oneplus">OnePlus / OPPO / realme</string>
     <string name="s08_mfr_pixel">Google Pixel</string>
     <string name="s08_mfr_other">Inny</string>
-    <string name="s08_step_open">Otwórz: %1$s</string>
+    <string name="s08_step_open">Otwórz %1$s</string>
     <string name="s08_more_details">Więcej szczegółów na dontkillmyapp.com</string>
-    <string name="s08_no_extra_steps">Telefon nie wymaga dodatkowych kroków poza optymalizacją baterii.</string>
+    <string name="s08_no_extra_steps">Ten telefon nie wymaga dodatkowych kroków poza wyłączeniem optymalizacji baterii.</string>
     <string name="s08_error_open_setting">Nie udało się otworzyć tego ustawienia. Znajdź je ręcznie, jak opisano powyżej.</string>
     <string name="s08_step_a11y">Krok %1$d z %2$d, %3$s</string>
 

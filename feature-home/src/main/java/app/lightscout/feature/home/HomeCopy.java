@@ -42,6 +42,20 @@ public final class HomeCopy {
     }
 
     /**
+     * Spoken text of a chip whose visible text is a short form (an abbreviation such as "off" is read badly by a
+     * screen reader). The same rule applies to every language; translators keep the chip short and the banner text full.
+     *
+     * @param kind the banner
+     * @return string resource with the full sentence, or 0 when the visible chip text is read as it is
+     */
+    public static int chipDescription(BannerKind kind) {
+        return switch (kind) {
+            case ALARMS_OFF, LOW_ALARM_OFF, HIGH_ALARM_OFF, LOW_HIGH_ALARMS_OFF -> bannerText(kind);
+            default -> 0;
+        };
+    }
+
+    /**
      * Banner text.
      *
      * @param kind the banner

@@ -3,7 +3,7 @@
 <resources>
     <!-- S-11 „Restart — waiting for unlock” (D-081), CH-02 — verbatim CP-08 §7. -->
     <string name="s11_paused_title">LightScout jest wstrzymany</string>
-    <string name="s11_paused_text">Odblokuj telefon, aby wznowić LightScout</string>
+    <string name="s11_paused_text">Odblokuj telefon, aby wznowić działanie LightScout</string>
     <!-- S-10 title (DCR-37): „{sgv} {delta} mg/dL {arrow}”, composed by StatusNotificationContent. -->
     <string name="s10_reading">%1$d mg/dL</string>
     <string name="s10_reading_delta">%1$d %2$s mg/dL</string>
@@ -20,14 +20,14 @@
     <string name="s10_offline">Brak połączenia z internetem · ostatni odczyt %1$d min temu</string>
     <string name="s10_channel_monitoring">Monitorowanie</string>
     <string name="s11_channel_reminders">Przypomnienia</string>
-    <string name="s11_channel_pump_alerts">Alarmy pompy</string>
+    <string name="s11_channel_pump_alerts">Alerty pompy</string>
     <string name="s11_site_due_tomorrow">Zmiana wkłucia jutro</string>
     <string name="s11_sensor_due_tomorrow">Zmiana sensora jutro</string>
-    <string name="s11_due_tomorrow_text">Wiek wkłucia %1$s · okres użytkowania (dni): %2$d</string>
-    <string name="s11_sensor_due_tomorrow_text">Wiek sensora %1$s · okres użytkowania (dni): %2$d</string>
-    <string name="s11_site_due_now">Zmiana wkłucia teraz</string>
-    <string name="s11_sensor_due_now">Zmiana sensora teraz</string>
+    <string name="s11_due_tomorrow_text">Wiek wkłucia %1$s · czas użycia %2$d d</string>
+    <string name="s11_sensor_due_tomorrow_text">Wiek sensora %1$s · czas użycia %2$d d</string>
+    <string name="s11_site_due_now">Czas zmienić wkłucie</string>
+    <string name="s11_sensor_due_now">Czas zmienić sensor</string>
     <string name="s11_due_now_text">Wiek wkłucia %1$s</string>
     <string name="s11_sensor_due_now_text">Wiek sensora %1$s</string>
-    <string name="s11_pump_alert_title">Alarm pompy</string>
+    <string name="s11_pump_alert_title">Alert pompy</string>
 </resources>

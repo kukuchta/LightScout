@@ -24,33 +24,33 @@
          7 Lock screen notifications. -->
     <string-array name="s08_steps_xiaomi">
         <item>Otwórz Ustawienia → Aplikacje → Zarządzaj aplikacjami → LightScout i włącz Autostart.</item>
-        <item>W ustawieniach aplikacji LightScout otwórz Zasilanie, a następnie w sekcji Battery saver wybierz No restrictions (Bez ograniczeń).</item>
+        <item>W ustawieniach aplikacji LightScout otwórz Zasilanie, a następnie w sekcji Oszczędzanie baterii wybierz Bez ograniczeń.</item>
         <item>Otwórz ostatnie aplikacje, przytrzymaj kartę LightScout i dotknij ikony kłódki.</item>
-        <item>W ustawieniach aplikacji LightScout dotknij Other permissions (Inne uprawnienia) i zezwól na Show on lock screen (Pokazuj na ekranie blokady).</item>
-        <item>W Other permissions zezwól także na Display pop-up windows while running in background (Wyświetlaj wyskakujące okna podczas działania w tle).</item>
-        <item>W ustawieniach aplikacji LightScout dotknij Powiadomienia i włącz Floating notifications (Powiadomienia pływające).</item>
-        <item>W Powiadomieniach włącz także Lock screen notifications (Powiadomienia na ekranie blokady).</item>
+        <item>W ustawieniach aplikacji LightScout dotknij opcji Inne uprawnienia i zezwól na Wyświetlanie na ekranie blokady (Show on lock screen).</item>
+        <item>W sekcji Inne uprawnienia zezwól także na Wyświetlanie wyskakujących okien podczas działania w tle (Display pop-up windows while running in background).</item>
+        <item>W ustawieniach aplikacji LightScout dotknij opcji Powiadomienia i włącz Powiadomienia pływające.</item>
+        <item>W sekcji Powiadomienia włącz także Powiadomienia na ekranie blokady.</item>
     </string-array>
 
     <!-- Samsung (One UI) — DRAFT from dontkillmyapp.com/samsung (paraphrased). -->
     <string-array name="s08_steps_samsung">
         <item>Otwórz Ustawienia → Aplikacje → LightScout → Bateria i wybierz Bez ograniczeń (Unrestricted).</item>
-        <item>Otwórz Ustawienia → Bateria → Background usage limits (Limity użycia w tle) i upewnij się, że LightScout nie znajduje się w Sleeping apps ani Deep sleeping apps (Uśpione aplikacje, Głęboko uśpione aplikacje).</item>
-        <item>W Background usage limits wyłącz Put unused apps to sleep (Usypiaj nieużywane aplikacje).</item>
+        <item>Otwórz Ustawienia → Bateria → Limity użycia w tle i upewnij się, że LightScout nie ma na listach Uśpione aplikacje ani Aplikacje w głębokim uśpieniu.</item>
+        <item>W sekcji Limity użycia w tle wyłącz Usypiaj nieużywane aplikacje.</item>
     </string-array>
 
     <!-- Huawei / Honor (EMUI, MagicOS) — DRAFT from dontkillmyapp.com/huawei (paraphrased). -->
     <string-array name="s08_steps_huawei">
         <item>Otwórz Ustawienia → Bateria → App launch (Uruchamianie aplikacji), znajdź LightScout i wyłącz Manage automatically (Zarządzaj automatycznie).</item>
-        <item>W oknie, które się otworzy, pozostaw włączone Auto-launch, Secondary launch i Run in background (Autostart, Uruchamianie wtórne, Działanie w tle).</item>
+        <item>W oknie, które się otworzy, pozostaw włączone wszystkie trzy przełączniki: Auto-launch, Secondary launch i Run in background (automatyczne uruchamianie, uruchamianie pośrednie, działanie w tle).</item>
         <item>Otwórz ostatnie aplikacje i zablokuj LightScout, przeciągając jego kartę w dół.</item>
     </string-array>
 
     <!-- OnePlus / OPPO / realme (OxygenOS, ColorOS, realme UI) — DRAFT from dontkillmyapp.com/oneplus (paraphrased). -->
     <string-array name="s08_steps_oneplus">
-        <item>Otwórz Ustawienia → Aplikacje → LightScout → Battery usage (Użycie baterii) i włącz Allow background activity (Zezwalaj na aktywność w tle).</item>
-        <item>W Battery usage włącz także Allow auto launch (Zezwalaj na autostart).</item>
-        <item>Otwórz ostatnie aplikacje, dotknij menu na karcie LightScout i wybierz Lock (Zablokuj).</item>
+        <item>Otwórz Ustawienia → Aplikacje → LightScout → Użycie baterii i włącz Zezwalaj na aktywność w tle (Allow background activity).</item>
+        <item>W sekcji Użycie baterii włącz także Zezwalaj na automatyczne uruchamianie (Allow auto launch).</item>
+        <item>Otwórz ostatnie aplikacje, dotknij menu na karcie LightScout i wybierz Zablokuj.</item>
     </string-array>
 
 </resources>

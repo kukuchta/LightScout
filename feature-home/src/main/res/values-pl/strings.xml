@@ -15,19 +15,19 @@
     <string name="s01_action_statistics_cd">Otwórz statystyki</string>
     <string name="s01_action_settings">Ustawienia</string>
     <string name="s01_action_settings_cd">Otwórz ustawienia</string>
-    <string name="s01_action_support">Wsparcie</string>
+    <string name="s01_action_support">Wesprzyj</string>
     <string name="s01_action_support_cd">Wesprzyj LightScout</string>
 
     <!-- DCR-43: optional support dialog, shown only after a tap on the star -->
     <string name="s01_support_title">Wesprzyj LightScout</string>
-    <string name="s01_support_message">LightScout to darmowa aplikacja, stworzona przez jedną osobę, która też na co dzień żyje z cukrzycą. Jeśli ułatwia Ci dni, możesz podziękować, stawiając mi kawę. To całkowicie dobrowolne, a aplikacja działa tak samo w obu przypadkach.</string>
-    <string name="s01_support_open">Wpłać</string>
+    <string name="s01_support_message">LightScout to darmowa aplikacja, stworzona przez jedną osobę, która też na co dzień żyje z cukrzycą. Jeśli choć trochę ułatwia ci codzienność, możesz podziękować, stawiając mi kawę. To całkowicie dobrowolne, a aplikacja działa tak samo w obu przypadkach.</string>
+    <string name="s01_support_open">Postaw kawę</string>
     <string name="s01_support_dismiss">Nie teraz</string>
     <string name="s01_support_open_failed">Nie można otworzyć strony. Spróbuj ponownie później.</string>
 
     <!-- DCR-49: update dialog, shown once per new stable version in a calm moment -->
     <string name="s01_update_title">Dostępna aktualizacja</string>
-    <string name="s01_update_message">Dostępny jest LightScout %1$s. Pobierz go z GitHub i zainstaluj na obecnej aplikacji. Ustawienia i historia zostaną zachowane. Podczas instalacji aktualizacji alarmy są wyłączone, więc wybierz spokojny moment.</string>
+    <string name="s01_update_message">Dostępny jest LightScout %1$s. Pobierz go z GitHuba i zainstaluj na obecną wersję. Ustawienia i historia zostaną zachowane. Podczas instalowania aktualizacji alarmy nie działają, więc wybierz spokojny moment.</string>
     <string name="s01_update_download">Pobierz</string>
     <string name="s01_update_later">Później</string>
 
@@ -41,7 +41,7 @@
     <string name="s01_delta_unknown">Delta — mg/dL</string>
 
     <!-- C-S01-11 IOB, C-S01-12 next-reading indicator -->
-    <string name="s01_iob">IOB %1$s U</string>
+    <string name="s01_iob">IOB %1$s j.</string>
     <string name="s01_next_reading_overdue">Oczekiwanie na odczyt…</string>
 
     <!-- C-S01-06 banner actions -->
@@ -61,13 +61,13 @@
     <string name="s01_error_token_permission_read">Ten token nie może odczytać danych z Nightscout. Nadaj mu rolę z dostępem do odczytu.</string>
     <string name="s01_error_token_permission_write">Ten token nie może zapisywać, edytować ani usuwać wpisów. Nadaj mu rolę z uprawnieniami do tworzenia, aktualizowania i usuwania wpisów.</string>
     <string name="s01_error_not_nightscout">Ten adres nie wygląda na Nightscout.</string>
-    <string name="s01_error_data_loss">Brak nowych odczytów od %1$d min — Nightscout działa, ale uploader nie przesłał nic nowego</string>
+    <string name="s01_error_data_loss">Brak nowych odczytów od %1$d min — Nightscout działa, ale z uploadera nie dotarły nowe dane</string>
     <string name="s01_offline">Brak połączenia z internetem — dane sprzed %1$d min</string>
-    <string name="s01_permission_missing">Alarmy mogą nie zadzwonić — brakuje niektórych ustawień telefonu</string>
+    <string name="s01_permission_missing">Alarmy mogą nie zadzwonić — nie wszystkie wymagane ustawienia telefonu są włączone</string>
     <string name="s01_alarms_off">Alarmy są wyłączone</string>
-    <string name="s01_low_alarm_off">Alarm niskiego poziomu jest wyłączony</string>
-    <string name="s01_high_alarm_off">Alarm wysokiego poziomu jest wyłączony</string>
-    <string name="s01_low_high_alarms_off">Alarmy niskiego i wysokiego poziomu są wyłączone</string>
+    <string name="s01_low_alarm_off">Alarm niski jest wyłączony</string>
+    <string name="s01_high_alarm_off">Alarm wysoki jest wyłączony</string>
+    <string name="s01_low_high_alarms_off">Alarmy niski i wysoki są wyłączone</string>
 
     <!-- CP-11 chart, marker tooltip, and the host-owned Now chip. -->
     <string name="s01_chart_empty">Brak odczytów w tym okresie</string>
@@ -76,13 +76,13 @@
     <string name="s01_chart_a11y">Wykres glukozy, obecnie %1$s, %2$s</string>
     <string name="s01_tooltip_edit">Edytuj</string>
     <string name="s01_now_chip">Teraz</string>
-    <string name="s01_now_chip_cd">Wróć do teraz</string>
+    <string name="s01_now_chip_cd">Wróć do bieżącej chwili</string>
     <string name="s01_chart_type_bg_check">Pomiar glikemii</string>
     <string name="s01_chart_type_carbs">Węglowodany</string>
     <string name="s01_chart_type_bolus">Bolus</string>
     <string name="s01_chart_type_site_change">Zmiana wkłucia</string>
     <string name="s01_chart_type_sensor_change">Zmiana sensora</string>
-    <string name="s01_chart_type_pump_alert">Alarm pompy</string>
+    <string name="s01_chart_type_pump_alert">Alert pompy</string>
     <string name="s01_tooltip_marker_row">%1$s%2$s, %3$s</string>
 
     <!--
@@ -91,16 +91,16 @@
         appended in a fixed order: %2$s = range part (s01_status_a11y_range with an s01_range_* word, or empty),
         %5$s = IOB part (s01_status_a11y_iob, or empty). {sgv} → %1$d, {trend} → %3$s, {age} → %4$s.
     -->
-    <string name="s01_status_a11y">Glukoza %1$d miligramów na decylitr%2$s, %3$s, %4$s%5$s%6$s</string>
+    <string name="s01_status_a11y">Glukoza w miligramach na decylitr: %1$d%2$s, %3$s, %4$s%5$s%6$s</string>
     <string name="s01_status_a11y_range">, %1$s</string>
-    <string name="s01_status_a11y_iob">, IOB %1$s jednostek</string>
+    <string name="s01_status_a11y_iob">, IOB %1$s jednostki</string>
 
     <!-- C-S01-16 / -17 consumable counters -->
     <string name="s01_counter_site_title">Wiek wkłucia</string>
     <string name="s01_counter_sensor_title">Wiek sensora</string>
     <string name="s01_counter_value">%1$d d %2$d h</string>
-    <string name="s01_counter_change_soon">Wkrótce zmiana</string>
-    <string name="s01_counter_expired">Wygasło</string>
+    <string name="s01_counter_change_soon">Wkrótce wymiana</string>
+    <string name="s01_counter_expired">Termin minął</string>
     <string name="s01_counter_no_site_change">Brak wpisów</string>
     <string name="s01_counter_no_sensor_change">Brak wpisów</string>
     <string name="s01_counter_loading">Wczytywanie…</string>
@@ -115,15 +115,15 @@
     <string name="s01_chip_alarms_off">Alarmy wył.</string>
     <string name="s01_chip_low_off">Niski wył.</string>
     <string name="s01_chip_high_off">Wysoki wył.</string>
-    <string name="s01_chip_low_high_off">Niski/Wysoki wył.</string>
+    <string name="s01_chip_low_high_off">Nis./Wys. wył.</string>
     <string name="s01_chip_readiness">Sprawdź ustawienia</string>
     <string name="s01_chip_version">Stara wersja</string>
     <string name="s01_chip_token">Token odrzucony</string>
     <string name="s01_chip_server">Błąd serwera</string>
-    <string name="s01_chip_token_permissions">Uprawn. tokenu</string>
-    <string name="s01_chip_not_nightscout">Zły serwer</string>
+    <string name="s01_chip_token_permissions">Brak uprawnień</string>
+    <string name="s01_chip_not_nightscout">Błędny adres</string>
     <string name="s01_chip_uploader">Uploader</string>
-    <string name="s01_chip_offline">Offline</string>
+    <string name="s01_chip_offline">Brak sieci</string>
     <string name="s01_chip_snoozed">Drzemka</string>
     <string name="s01_snooze_title">Alarmy w drzemce</string>
     <string name="s01_snooze_row">%1$s: do %2$s, zostało %3$d min</string>
@@ -131,9 +131,9 @@
     <string name="s01_snooze_type_low">Niski</string>
     <string name="s01_snooze_type_high">Wysoki</string>
     <string name="s01_snooze_type_no_data">Brak danych</string>
-    <string name="s01_snooze_type_not_running">Monitorowanie zatrzymane</string>
+    <string name="s01_snooze_type_not_running">LightScout nie działa</string>
     <string name="s01_counter_ok">OK</string>
-    <string name="s01_dock_bg">BG</string>
+    <string name="s01_dock_bg">Pomiar</string>
     <string name="s01_counter_replace_soon">Wkrótce wymiana</string>
 
     <!-- C-S01-19 -->

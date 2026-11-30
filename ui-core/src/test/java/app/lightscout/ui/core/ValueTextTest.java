@@ -39,6 +39,18 @@ public class ValueTextTest {
     }
 
     @Test
+    public void insulinNumbersUseTheGivenDecimalSeparator() {
+        assertEquals("1,5", ValueText.insulinNumber(150, ','));
+        assertEquals("0,05", ValueText.insulinNumber(5, ','));
+        assertEquals("0,025", ValueText.insulinMilliNumber(25, ','));
+        assertEquals("1,234", ValueText.insulinMilliNumber(1234, ','));
+        assertEquals("2", ValueText.insulinMilliNumber(2000, ','));
+        assertEquals("1,5 U", ValueText.entryValue(entry(EntryType.BOLUS, null, null, 150, null), G, U, ','));
+        assertEquals("Occ.lusion", ValueText.entryValue(entry(EntryType.PUMP_ALERT, null, null, null, "Occ.lusion"),
+                G, U, ','));
+    }
+
+    @Test
     public void entryValueMarkerForms() {
         assertEquals("118", ValueText.entryValue(entry(EntryType.BG_CHECK, 118, null, null, null), G, U));
         assertEquals("15 g", ValueText.entryValue(entry(EntryType.CARBS, null, 15, null, null), G, U));

@@ -21,14 +21,25 @@ public final class ValueText {
      * @return the number text
      */
     static String insulinNumber(int centi) {
+        return insulinNumber(centi, '.');
+    }
+
+    /**
+     * {@link #insulinNumber(int)} with the decimal separator of the display locale.
+     *
+     * @param centi     insulin in centi-units (0.01 U), not negative
+     * @param separator decimal separator ({@code '.'} or {@code ','} ...)
+     * @return the number text
+     */
+    static String insulinNumber(int centi, char separator) {
         int abs = Math.abs(centi);
         int whole = abs / 100;
         int fraction = abs % 100;
         String sign = centi < 0 ? "-" : "";
         if (fraction % 10 == 0) {
-            return sign + whole + "." + (fraction / 10);
+            return sign + whole + separator + (fraction / 10);
         }
-        return sign + whole + "." + (fraction < 10 ? "0" : "") + fraction;
+        return sign + whole + separator + (fraction < 10 ? "0" : "") + fraction;
     }
 
     /**
@@ -39,6 +50,17 @@ public final class ValueText {
      * @return the number text
      */
     public static String insulinMilliNumber(long milli) {
+        return insulinMilliNumber(milli, '.');
+    }
+
+    /**
+     * {@link #insulinMilliNumber(long)} with the decimal separator of the display locale.
+     *
+     * @param milli     dose in milli-units (0.001 U)
+     * @param separator decimal separator ({@code '.'} or {@code ','} ...)
+     * @return the number text
+     */
+    public static String insulinMilliNumber(long milli, char separator) {
         long abs = Math.abs(milli);
         String sign = milli < 0 ? "-" : "";
         long fraction = abs % 1000;
@@ -50,7 +72,7 @@ public final class ValueText {
         while (digits.charAt(end - 1) == '0') {
             end--;
         }
-        return sign + (abs / 1000) + "." + digits.substring(0, end);
+        return sign + (abs / 1000) + separator + digits.substring(0, end);
     }
 
     /**
@@ -76,6 +98,19 @@ public final class ValueText {
      * @return the value text
      */
     static String entryValue(Entry e, String gSuffix, String uSuffix) {
+        return entryValue(e, gSuffix, uSuffix, '.');
+    }
+
+    /**
+     * {@link #entryValue(Entry, String, String)} with the decimal separator of the display locale for the bolus.
+     *
+     * @param e         the entry
+     * @param gSuffix   {@code s02_suffix_g}
+     * @param uSuffix   {@code s02_suffix_u}
+     * @param separator decimal separator
+     * @return the value text
+     */
+    static String entryValue(Entry e, String gSuffix, String uSuffix, char separator) {
         if (e == null || e.type() == null) {
             return "";
         }
@@ -89,7 +124,7 @@ public final class ValueText {
                 if (milli == null && e.insulinCenti() != null) {
                     milli = e.insulinCenti().longValue() * 10L;
                 }
-                return milli == null ? "" : withUnit(insulinMilliNumber(milli), uSuffix);
+                return milli == null ? "" : withUnit(insulinMilliNumber(milli, separator), uSuffix);
             case PUMP_ALERT:
                 return e.text() == null ? "" : e.text();
             default:
