@@ -7,7 +7,7 @@ import android.text.Spanned;
 import android.text.format.DateFormat;
 import android.text.style.TtsSpan;
 
-import java.text.DecimalFormatSymbols;
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -186,30 +186,30 @@ public final class Formatters {
      * @return the text
      */
     public static String insulin(Context c, int centi) {
-        return ValueText.withUnit(ValueText.insulinNumber(centi, decimalSeparator(c)),
-                c.getString(R.string.s02_suffix_u));
+        return ValueText.withUnit(ValueText.insulinNumber(centi, locale(c)), c.getString(R.string.s02_suffix_u));
     }
 
     /**
-     * Decimal separator of the resource locale (the language the UI is shown in).
+     * IOB number without unit, one decimal, half-up (C-S01-11): "1.3" in English, "1,3" in Polish.
      *
-     * @param c context
-     * @return the separator character
+     * @param c     context
+     * @param centi IOB in centi-units (0.01 U)
+     * @return the number text
      */
-    static char decimalSeparator(Context c) {
-        Locale locale = c.getResources().getConfiguration().getLocales().get(0);
-        return DecimalFormatSymbols.getInstance(locale).getDecimalSeparator();
+    public static String iobNumber(Context c, int centi) {
+        return ValueText.iobNumber(centi, locale(c));
     }
 
     /**
-     * Shows a number built with {@code .} (model text such as "1.5") with the decimal separator of the UI locale.
+     * Decimal number with a fixed count of fraction digits, half-up, in the language of the UI.
      *
-     * @param c      context
-     * @param dotted number text with {@code .} as the decimal separator, or {@code null}
-     * @return the localised text, {@code null} if the input is {@code null}
+     * @param c              context
+     * @param value          the number
+     * @param fractionDigits fraction digits shown
+     * @return the number text
      */
-    public static String decimalText(Context c, String dotted) {
-        return dotted == null ? null : dotted.replace('.', decimalSeparator(c));
+    public static String decimal(Context c, double value, int fractionDigits) {
+        return ValueText.decimal(BigDecimal.valueOf(value), fractionDigits, fractionDigits, locale(c));
     }
 
     /**
@@ -221,8 +221,7 @@ public final class Formatters {
      * @return the text
      */
     public static String insulinMilli(Context c, long milli) {
-        return ValueText.withUnit(ValueText.insulinMilliNumber(milli, decimalSeparator(c)),
-                c.getString(R.string.s02_suffix_u));
+        return ValueText.withUnit(ValueText.insulinMilliNumber(milli, locale(c)), c.getString(R.string.s02_suffix_u));
     }
 
     /**
@@ -237,7 +236,7 @@ public final class Formatters {
      */
     public static String entryValue(Context c, Entry e) {
         return ValueText.entryValue(e, c.getString(R.string.s02_suffix_g), c.getString(R.string.s02_suffix_u),
-                decimalSeparator(c));
+                locale(c));
     }
 
     private static String minutes(Resources r, long n) {

@@ -1051,10 +1051,10 @@ public final class HomeFragment extends Fragment {
                 : freshness.phase() == FreshnessPresentation.Phase.MISSED
                 ? statusColor(false) : onSurfaceVariant);
 
-        if (s.iob() == null) {
+        if (s.iobCenti() == null) {
             iob.setVisibility(View.GONE);
         } else {
-            iob.setText(getString(R.string.s01_iob, Formatters.decimalText(requireContext(), s.iob())));
+            iob.setText(getString(R.string.s01_iob, Formatters.iobNumber(requireContext(), s.iobCenti())));
             iob.setVisibility(View.VISIBLE);
         }
 
@@ -1135,7 +1135,7 @@ public final class HomeFragment extends Fragment {
                 getString(R.string.s01_status_a11y_iob), s.sgv(), range == 0 ? null : getString(range),
                 Formatters.trendWords(requireContext(), s.trend()),
                 Formatters.readingAgeSpoken(requireContext(), s.age()),
-                Formatters.decimalText(requireContext(), s.iob()), deltaText(s));
+                s.iobCenti() == null ? null : Formatters.iobNumber(requireContext(), s.iobCenti()), deltaText(s));
     }
 
     private String deltaText(HomeUiState s) {

@@ -25,13 +25,13 @@ import java.util.Objects;
  * @param deltaMgdl       current minus immediate distinct-time cached predecessor; {@code null} = unknown
  * @param age             C-S01-10 reading age; {@code null} = „No readings”
  * @param stale           reading age ≥ data-loss threshold: reading greyed, age in error role (§7.5 error extras)
- * @param iob             C-S01-11 text value „x.x”; {@code null} = row hidden (DS:D-008, A-11)
+ * @param iobCenti        C-S01-11 insulin on board in centi-units (0.01 U); {@code null} = row hidden (DS:D-008, A-11)
  * @param progress        C-S01-12 next-reading indicator
  * @param emptyMessage    empty-state message shown in the chart area (§7.6 Empty rows; CP-00A R-77)
  */
 public record HomeUiState(boolean loading, BannerUi banner, List<BannerUi> banners, Integer sgv, RangeLabel rangeLabel,
                           Trend trend,
-                          Integer deltaMgdl, Duration age, boolean stale, String iob, Progress progress,
+                          Integer deltaMgdl, Duration age, boolean stale, Integer iobCenti, Progress progress,
                           EmptyMessage emptyMessage,
                           StatusSnapshot snapshot, CounterPresentation siteCounter,
                           CounterPresentation sensorCounter, Instant now, ZoneId zone, Statistics statistics,

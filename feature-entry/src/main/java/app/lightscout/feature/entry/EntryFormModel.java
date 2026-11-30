@@ -26,6 +26,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.EnumMap;
 import java.util.Objects;
 import java.util.OptionalInt;
@@ -140,6 +141,7 @@ public final class EntryFormModel {
     private final Clock clock;
     private final StateStore store;
     private final Executor main;
+    private final Locale locale;
 
     private Listener listener;
     private boolean started;
@@ -179,14 +181,15 @@ public final class EntryFormModel {
      * @param store   saved state
      * @param main    main-thread executor for IF-23 callbacks
      * @param online  {@code snapshot.online} at creation
+     * @param locale  display locale: the decimal separator of a loaded bolus value in the field
      */
     public EntryFormModel(String entryId, EntryWriter writer, EntryRules rules, Clock clock, StateStore store,
-                          Executor main, boolean online) {
-        this(entryId, null, writer, rules, clock, store, main, online);
+                          Executor main, boolean online, Locale locale) {
+        this(entryId, null, writer, rules, clock, store, main, online, locale);
     }
 
     public EntryFormModel(String entryId, EntryType initialType, EntryWriter writer, EntryRules rules, Clock clock,
-                          StateStore store, Executor main, boolean online) {
+                          StateStore store, Executor main, boolean online, Locale locale) {
         if (entryId == null ? !loggable(initialType) : entryId.isEmpty() || initialType != null) {
             throw new IllegalArgumentException("mode-appropriate entry argument required");
         }
@@ -199,6 +202,7 @@ public final class EntryFormModel {
         this.store = Objects.requireNonNull(store, "store");
         this.main = Objects.requireNonNull(main, "main");
         this.online = online;
+        this.locale = Objects.requireNonNull(locale, "locale");
     }
 
     /**
@@ -289,7 +293,7 @@ public final class EntryFormModel {
         if (r.ok() && r.value() != null) {
             EntryDraft d = r.value();
             type = d.type();
-            valueText = valueTextOf(d.type(), d.value());
+            valueText = valueTextOf(d.type(), d.value(), locale);
             valueFieldVersion++;
             time = d.time();
             baseValue = valueText;
@@ -838,21 +842,22 @@ public final class EntryFormModel {
     }
 
     /**
-     * Field text of a loaded value: mg/dL and g as integers; exact bolus milli-units as „1”, „1.234”, „1.25” (R-91,
-     * {@code .} accepted by the parser).
+     * Field text of a loaded value: mg/dL and g as integers; exact bolus milli-units as „1”, „1.234”, „1.25” with the
+     * decimal separator of the display locale (R-91; the parser accepts {@code .} and {@code ,}).
      *
-     * @param t     type
-     * @param value value (mg/dL, g or milli-U)
+     * @param t      type
+     * @param value  value (mg/dL, g or milli-U)
+     * @param locale display locale
      * @return the text, {@code ""} if none
      */
-    static String valueTextOf(EntryType t, Integer value) {
+    static String valueTextOf(EntryType t, Integer value, Locale locale) {
         if (value == null || !needsValue(t)) {
             return "";
         }
         if (t != EntryType.BOLUS) {
             return Integer.toString(value);
         }
-        return ValueText.insulinMilliNumber(value.longValue());
+        return ValueText.insulinMilliNumber(value.longValue(), locale);
     }
 
     private static EntryType parseType(String s) {

@@ -1,12 +1,16 @@
 package app.lightscout.ui.core;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
 import java.util.Locale;
 
 import app.lightscout.domain.model.Entry;
 
 /**
  * Pure value formats of CP-00A R-82 / Q-54 / R-91, used by {@link Formatters}.
- * The public milli-dose formatter returns a number only, without a unit or Android context.
+ * Numbers with decimals are formatted with {@link NumberFormat} of the given display locale (decimal separator and
+ * digits of the language), never by hand. The formatters return a number only, without a unit or Android context.
  */
 public final class ValueText {
 
@@ -14,65 +18,57 @@ public final class ValueText {
     }
 
     /**
-     * Insulin number with 1–2 decimals, a trailing zero after the first decimal removed: 150 → "1.5",
-     * 125 → "1.25", 200 → "2.0", 5 → "0.05".
+     * Formats a decimal number for display: half-up rounding to {@code maxFractionDigits}, at least
+     * {@code minFractionDigits} digits, no grouping, separator and digits of {@code locale}.
      *
-     * @param centi insulin in centi-units (0.01 U), not negative
+     * @param value             the number
+     * @param minFractionDigits fraction digits always shown
+     * @param maxFractionDigits fraction digits at most shown (rounding position)
+     * @param locale            display locale
      * @return the number text
      */
-    static String insulinNumber(int centi) {
-        return insulinNumber(centi, '.');
+    public static String decimal(BigDecimal value, int minFractionDigits, int maxFractionDigits, Locale locale) {
+        NumberFormat format = NumberFormat.getNumberInstance(locale);
+        format.setGroupingUsed(false);
+        format.setMaximumFractionDigits(maxFractionDigits);
+        format.setMinimumFractionDigits(minFractionDigits);
+        // Rounded first so that a value that rounds to zero is shown as "0.0", never as "-0.0".
+        return format.format(value.setScale(maxFractionDigits, RoundingMode.HALF_UP));
     }
 
     /**
-     * {@link #insulinNumber(int)} with the decimal separator of the display locale.
+     * Insulin number with 1–2 decimals, a trailing zero after the first decimal removed: 150 → "1.5",
+     * 125 → "1.25", 200 → "2.0", 5 → "0.05" (English; other locales use their own separator).
      *
-     * @param centi     insulin in centi-units (0.01 U), not negative
-     * @param separator decimal separator ({@code '.'} or {@code ','} ...)
+     * @param centi  insulin in centi-units (0.01 U)
+     * @param locale display locale
      * @return the number text
      */
-    static String insulinNumber(int centi, char separator) {
-        int abs = Math.abs(centi);
-        int whole = abs / 100;
-        int fraction = abs % 100;
-        String sign = centi < 0 ? "-" : "";
-        if (fraction % 10 == 0) {
-            return sign + whole + separator + (fraction / 10);
-        }
-        return sign + whole + separator + (fraction < 10 ? "0" : "") + fraction;
+    static String insulinNumber(int centi, Locale locale) {
+        return decimal(BigDecimal.valueOf(centi, 2), 1, 2, locale);
+    }
+
+    /**
+     * IOB with one decimal, half-up (C-S01-11): 125 → "1.3", 5 → "0.1", 0 → "0.0", 1200 → "12.0".
+     *
+     * @param centi  IOB in centi-units
+     * @param locale display locale
+     * @return the number text
+     */
+    public static String iobNumber(int centi, Locale locale) {
+        return decimal(BigDecimal.valueOf(centi, 2), 1, 1, locale);
     }
 
     /**
      * Exact treatment dose in units with up to three decimals and trailing zeros trimmed (CP-00A R-91):
-     * 25 → "0.025", 1234 → "1.234", 1250 → "1.25", 2000 → "2".
+     * 25 → "0.025", 1234 → "1.234", 1250 → "1.25", 2000 → "2" (English; other locales use their own separator).
      *
-     * @param milli dose in milli-units (0.001 U)
+     * @param milli  dose in milli-units (0.001 U)
+     * @param locale display locale
      * @return the number text
      */
-    public static String insulinMilliNumber(long milli) {
-        return insulinMilliNumber(milli, '.');
-    }
-
-    /**
-     * {@link #insulinMilliNumber(long)} with the decimal separator of the display locale.
-     *
-     * @param milli     dose in milli-units (0.001 U)
-     * @param separator decimal separator ({@code '.'} or {@code ','} ...)
-     * @return the number text
-     */
-    public static String insulinMilliNumber(long milli, char separator) {
-        long abs = Math.abs(milli);
-        String sign = milli < 0 ? "-" : "";
-        long fraction = abs % 1000;
-        if (fraction == 0) {
-            return sign + (abs / 1000);
-        }
-        String digits = String.format(Locale.ROOT, "%03d", fraction);
-        int end = digits.length();
-        while (digits.charAt(end - 1) == '0') {
-            end--;
-        }
-        return sign + (abs / 1000) + separator + digits.substring(0, end);
+    public static String insulinMilliNumber(long milli, Locale locale) {
+        return decimal(BigDecimal.valueOf(milli, 3), 0, 3, locale);
     }
 
     /**
@@ -95,22 +91,10 @@ public final class ValueText {
      * @param e       the entry
      * @param gSuffix {@code s02_suffix_g}
      * @param uSuffix {@code s02_suffix_u}
+     * @param locale  display locale of the bolus number
      * @return the value text
      */
-    static String entryValue(Entry e, String gSuffix, String uSuffix) {
-        return entryValue(e, gSuffix, uSuffix, '.');
-    }
-
-    /**
-     * {@link #entryValue(Entry, String, String)} with the decimal separator of the display locale for the bolus.
-     *
-     * @param e         the entry
-     * @param gSuffix   {@code s02_suffix_g}
-     * @param uSuffix   {@code s02_suffix_u}
-     * @param separator decimal separator
-     * @return the value text
-     */
-    static String entryValue(Entry e, String gSuffix, String uSuffix, char separator) {
+    static String entryValue(Entry e, String gSuffix, String uSuffix, Locale locale) {
         if (e == null || e.type() == null) {
             return "";
         }
@@ -124,7 +108,7 @@ public final class ValueText {
                 if (milli == null && e.insulinCenti() != null) {
                     milli = e.insulinCenti().longValue() * 10L;
                 }
-                return milli == null ? "" : withUnit(insulinMilliNumber(milli, separator), uSuffix);
+                return milli == null ? "" : withUnit(insulinMilliNumber(milli, locale), uSuffix);
             case PUMP_ALERT:
                 return e.text() == null ? "" : e.text();
             default:

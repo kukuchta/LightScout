@@ -277,7 +277,8 @@ public class ResourcesTest {
         int range = HomeCopy.rangeLabel(label);
         return StatusA11y.compose(java.util.Locale.ENGLISH, s.get("s01_status_a11y"), s.get("s01_status_a11y_range"),
                 s.get("s01_status_a11y_iob"), 52, range == 0 ? null : s.get(stringName(range)), trend, age,
-                iobOrNull == null ? null : HomeModel.iobText(iobOrNull), s.get("s01_delta_unknown"));
+                iobOrNull == null ? null
+                        : app.lightscout.ui.core.ValueText.iobNumber(iobOrNull, java.util.Locale.ENGLISH), s.get("s01_delta_unknown"));
     }
 
     @Test

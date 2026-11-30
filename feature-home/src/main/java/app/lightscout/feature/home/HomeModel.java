@@ -20,8 +20,6 @@ import app.lightscout.usecases.AlarmActions;
 import app.lightscout.usecases.StatusRepository;
 import app.lightscout.usecases.status.SurfaceKeys;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -479,7 +477,7 @@ public final class HomeModel {
                 deltaMgdl,
                 age,
                 stale,
-                s.iobCenti() == null ? null : iobText(s.iobCenti()),
+                s.iobCenti(),
                 progress(s, now),
                 emptyMessage(s, age), s, CounterPresentation.from(s.siteStatus(), now),
                 CounterPresentation.from(s.sensorStatus(), now), now, zone, statistics, statisticsLoaded);
@@ -503,16 +501,6 @@ public final class HomeModel {
             return RangeLabel.HIGH;
         }
         return RangeLabel.NONE;
-    }
-
-    /**
-     * IOB „x.x” with one decimal, half-up, „.” as separator like the other insulin values (R-82).
-     *
-     * @param centi IOB in centi-units
-     * @return the number text
-     */
-    static String iobText(int centi) {
-        return BigDecimal.valueOf(centi, 2).setScale(1, RoundingMode.HALF_UP).toPlainString();
     }
 
     private static Progress progress(StatusSnapshot s, Instant now) {

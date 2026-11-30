@@ -58,6 +58,7 @@ import app.lightscout.usecases.StatusRepository;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Locale;
 import java.util.concurrent.Executor;
 
 /**
@@ -139,9 +140,10 @@ public final class EntryFormFragment extends BottomSheetDialogFragment {
         clock = deps.get(Clock.class);
         final Clock c = clock;
         Executor main = ContextCompat.getMainExecutor(requireContext().getApplicationContext());
+        Locale locale = getResources().getConfiguration().getLocales().get(0);
         viewModel = new ViewModelProvider(this, ViewModelFactories.of(EntryFormViewModel.class,
                 handle -> new EntryFormViewModel(new EntryFormModel(entryId, initialType, writer, rules, c,
-                        new SavedStateHandleStore(handle), main, status.current().online()), status, main)))
+                        new SavedStateHandleStore(handle), main, status.current().online(), locale), status, main)))
                 .get(EntryFormViewModel.class);
         backGuard = new OnBackPressedCallback(false) {
             @Override

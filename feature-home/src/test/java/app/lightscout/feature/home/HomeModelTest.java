@@ -261,19 +261,14 @@ public class HomeModelTest {
 
     @Test
     public void iobAbsentIsHidden() {
-        assertNull(show(new Snap()).iob());
+        assertNull(show(new Snap()).iobCenti());
     }
 
     @Test
-    public void iobHasOneDecimal() {
+    public void iobIsPassedOnInCentiUnits() {
         Snap s = new Snap();
         s.iobCenti = 123;
-        assertEquals("1.2", show(s).iob());
-        assertEquals("1.3", HomeModel.iobText(125));
-        assertEquals("0.1", HomeModel.iobText(5));
-        assertEquals("0.0", HomeModel.iobText(0));
-        assertEquals("-0.3", HomeModel.iobText(-30));
-        assertEquals("12.0", HomeModel.iobText(1200));
+        assertEquals(Integer.valueOf(123), show(s).iobCenti());
     }
 
     @Test

@@ -33,6 +33,7 @@ import org.junit.Test;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.List;
 
 /** CP-13 §9 JVM rows: validation copy, Save enabled, identifier, outcome mapping, similar entry; plus back/discard. */
@@ -60,7 +61,7 @@ public class EntryFormModelTest {
 
     private EntryFormModel open(String entryId, EntryType initialType, boolean online) {
         recorder = new Recorder();
-        model = new EntryFormModel(entryId, initialType, writer, new EntryRules(), clock, store, Fakes.DIRECT, online);
+        model = new EntryFormModel(entryId, initialType, writer, new EntryRules(), clock, store, Fakes.DIRECT, online, Locale.ENGLISH);
         model.setListener(recorder);
         model.start();
         return model;
@@ -622,14 +623,15 @@ public class EntryFormModelTest {
 
     @Test
     public void loadedValueText() {
-        assertEquals("1", EntryFormModel.valueTextOf(EntryType.BOLUS, 1000));
-        assertEquals("1.5", EntryFormModel.valueTextOf(EntryType.BOLUS, 1500));
-        assertEquals("1.25", EntryFormModel.valueTextOf(EntryType.BOLUS, 1250));
-        assertEquals("0.025", EntryFormModel.valueTextOf(EntryType.BOLUS, 25));
-        assertEquals("1.234", EntryFormModel.valueTextOf(EntryType.BOLUS, 1234));
-        assertEquals("25", EntryFormModel.valueTextOf(EntryType.BOLUS, 25000));
-        assertEquals("120", EntryFormModel.valueTextOf(EntryType.BG_CHECK, 120));
-        assertEquals("", EntryFormModel.valueTextOf(EntryType.SITE_CHANGE, null));
+        assertEquals("1", EntryFormModel.valueTextOf(EntryType.BOLUS, 1000, Locale.ENGLISH));
+        assertEquals("1.5", EntryFormModel.valueTextOf(EntryType.BOLUS, 1500, Locale.ENGLISH));
+        assertEquals("1.25", EntryFormModel.valueTextOf(EntryType.BOLUS, 1250, Locale.ENGLISH));
+        assertEquals("0.025", EntryFormModel.valueTextOf(EntryType.BOLUS, 25, Locale.ENGLISH));
+        assertEquals("1.234", EntryFormModel.valueTextOf(EntryType.BOLUS, 1234, Locale.ENGLISH));
+        assertEquals("1,25", EntryFormModel.valueTextOf(EntryType.BOLUS, 1250, Locale.forLanguageTag("pl-PL")));
+        assertEquals("25", EntryFormModel.valueTextOf(EntryType.BOLUS, 25000, Locale.ENGLISH));
+        assertEquals("120", EntryFormModel.valueTextOf(EntryType.BG_CHECK, 120, Locale.ENGLISH));
+        assertEquals("", EntryFormModel.valueTextOf(EntryType.SITE_CHANGE, null, Locale.ENGLISH));
     }
 
     @Test

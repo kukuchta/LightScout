@@ -16,6 +16,7 @@ import app.lightscout.usecases.WriteResult;
 import java.time.Instant;
 import java.time.Duration;
 import org.junit.Test;
+import java.util.Locale;
 
 /** R-92 / R-95 contract tests; platform paths are wired to these requests, not simulated hardware. */
 public class EntrySheetContractTest {
@@ -26,7 +27,7 @@ public class EntrySheetContractTest {
 
     private EntryFormModel open(String id, EntryType type) {
         EntryFormModel model = new EntryFormModel(id, type, writer, new EntryRules(), clock, store,
-                Fakes.DIRECT, true);
+                Fakes.DIRECT, true, Locale.ENGLISH);
         recorder = new Fakes.Recorder();
         model.setListener(recorder);
         model.start();
@@ -45,7 +46,7 @@ public class EntrySheetContractTest {
         for (EntryType t : new EntryType[] {EntryType.CARBS, EntryType.BOLUS, EntryType.BG_CHECK,
                 EntryType.SITE_CHANGE, EntryType.SENSOR_CHANGE}) {
             Fakes.MapStore fresh = new Fakes.MapStore();
-            EntryFormModel m = new EntryFormModel(null, t, writer, new EntryRules(), clock, fresh, Fakes.DIRECT, true);
+            EntryFormModel m = new EntryFormModel(null, t, writer, new EntryRules(), clock, fresh, Fakes.DIRECT, true, Locale.ENGLISH);
             m.start();
             assertEquals(t, m.state().type());
             assertEquals("D-146: every route starts empty", "", m.state().valueText());
@@ -111,7 +112,7 @@ public class EntrySheetContractTest {
             assertTrue(raw, carbs.state().saveEnabled());
         }
         EntryFormModel bg = new EntryFormModel(null, EntryType.BG_CHECK, writer, new EntryRules(), clock,
-                new Fakes.MapStore(), Fakes.DIRECT, true);
+                new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
         bg.start();
         assertFalse("empty BG is not Save-ready (no pre-filled 100)", bg.state().saveEnabled());
         for (String raw : new String[] {"19", "601"}) {
@@ -170,7 +171,7 @@ public class EntrySheetContractTest {
     public void everyClosePathUsesCleanDirtyAndWriteGuardAndBackHidesImeOnly() {
         for (ClosePath path : ClosePath.values()) {
             EntryFormModel clean = new EntryFormModel(null, EntryType.BG_CHECK, writer, new EntryRules(), clock,
-                    new Fakes.MapStore(), Fakes.DIRECT, true);
+                    new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
             Fakes.Recorder events = new Fakes.Recorder();
             clean.setListener(events);
             clean.start();
@@ -180,7 +181,7 @@ public class EntrySheetContractTest {
             assertEquals(1, events.events.size());
 
             EntryFormModel dirty = new EntryFormModel(null, EntryType.CARBS, writer, new EntryRules(), clock,
-                    new Fakes.MapStore(), Fakes.DIRECT, true);
+                    new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
             dirty.setListener(events = new Fakes.Recorder());
             dirty.start();
             dirty.onValueChanged("15");

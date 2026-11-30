@@ -35,8 +35,6 @@ import app.lightscout.usecases.StatusRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.NumberFormat;
-import java.util.Locale;
 import java.util.concurrent.Executor;
 
 /** S-03 Statistics surface; the view only formats and displays IF-04 results. */
@@ -221,7 +219,7 @@ public final class StatisticsFragment extends Fragment {
                 percent(roundPercent(data.cvPct())), null, null);
         addMetric(app.lightscout.feature.stats.R.string.s03_metric_gmi,
                 getString(app.lightscout.feature.stats.R.string.s03_metric_gmi_value,
-                        decimal1(data.gmiPct())), null, null);
+                        Formatters.decimal(requireContext(), data.gmiPct(), 1)), null, null);
     }
 
     private void clearStatistics() {
@@ -356,14 +354,6 @@ public final class StatisticsFragment extends Fragment {
 
     private static int roundHalfUp(double value) {
         return BigDecimal.valueOf(value).setScale(0, RoundingMode.HALF_UP).intValue();
-    }
-
-    private static String decimal1(double value) {
-        NumberFormat format = NumberFormat.getNumberInstance(Locale.getDefault());
-        format.setMinimumFractionDigits(1);
-        format.setMaximumFractionDigits(1);
-        format.setRoundingMode(RoundingMode.HALF_UP);
-        return format.format(value);
     }
 
     private int dp(int value) {

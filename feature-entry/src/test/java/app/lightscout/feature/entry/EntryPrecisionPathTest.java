@@ -31,6 +31,7 @@ import app.lightscout.usecases.common.ServerEpoch;
 import app.lightscout.usecases.connection.OriginBoundTokenSource;
 import app.lightscout.usecases.entry.DefaultEntryWriter;
 import java.time.Instant;
+import java.util.Locale;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -76,7 +77,7 @@ public class EntryPrecisionPathTest {
         int[] milli = {25, 1234, 25000};
         for (int i = 0; i < raw.length; i++) {
             EntryFormModel create = new EntryFormModel(null, EntryType.BOLUS, writer, new EntryRules(), clock,
-                    new Fakes.MapStore(), Fakes.DIRECT, true);
+                    new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
             create.start();
             create.onTypeSelected(EntryType.BOLUS);
             create.onValueChanged(raw[i]);
@@ -88,20 +89,20 @@ public class EntryPrecisionPathTest {
             assertEquals(now, gateway.sent.time());
 
             EntryFormModel edit = new EntryFormModel(id, writer, new EntryRules(), clock,
-                    new Fakes.MapStore(), Fakes.DIRECT, true);
+                    new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
             edit.start();
-            assertEquals(EntryFormModel.valueTextOf(EntryType.BOLUS, milli[i]), edit.state().valueText());
+            assertEquals(EntryFormModel.valueTextOf(EntryType.BOLUS, milli[i], Locale.ENGLISH), edit.state().valueText());
             assertFalse(edit.state().backGuard());
             int changed = milli[(i + 1) % milli.length];
-            edit.onValueChanged(EntryFormModel.valueTextOf(EntryType.BOLUS, changed));
+            edit.onValueChanged(EntryFormModel.valueTextOf(EntryType.BOLUS, changed, Locale.ENGLISH));
             edit.onSave();
             assertEquals(Long.valueOf(changed), gateway.sent.insulinMilli());
             assertEquals(1000L, gateway.expected);
             assertEquals(Long.valueOf(changed), cache.get(id).orElseThrow().insulinMilli());
             EntryFormModel reloaded = new EntryFormModel(id, writer, new EntryRules(), clock,
-                    new Fakes.MapStore(), Fakes.DIRECT, true);
+                    new Fakes.MapStore(), Fakes.DIRECT, true, Locale.ENGLISH);
             reloaded.start();
-            assertEquals(EntryFormModel.valueTextOf(EntryType.BOLUS, changed), reloaded.state().valueText());
+            assertEquals(EntryFormModel.valueTextOf(EntryType.BOLUS, changed, Locale.ENGLISH), reloaded.state().valueText());
             assertEquals(1, reloaded.state().similar().entry().insulinMilli().longValue());
         }
         assertEquals(3, gateway.creates);
