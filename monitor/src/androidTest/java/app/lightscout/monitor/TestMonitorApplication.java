@@ -3,6 +3,8 @@ package app.lightscout.monitor;
 import android.app.ActivityManager;
 import android.app.Application;
 import android.app.NotificationManager;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.service.notification.StatusBarNotification;
 
 import app.lightscout.domain.port.Clock;
@@ -14,6 +16,7 @@ import app.lightscout.platform.channels.DefaultNotificationChannels;
 import app.lightscout.platform.clock.AndroidClock;
 import app.lightscout.platform.connectivity.AndroidConnectivity;
 
+import java.util.Locale;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,6 +48,14 @@ public class TestMonitorApplication extends Application implements MonitorRuntim
     private NotificationChannels channels;
     private Connectivity connectivity;
     private MonitorRuntime runtime;
+
+    /** The tests assert English texts, so the application always runs in English whatever the phone's language is. */
+    @Override
+    protected void attachBaseContext(Context base) {
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.ENGLISH);
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
 
     @Override
     public synchronized MonitorBootDependencies monitorBootDependencies() {

@@ -1,5 +1,7 @@
 package app.lightscout.feature.home;
 
+import android.content.Context;
+import android.content.res.Configuration;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +18,7 @@ import app.lightscout.ui.core.ReadinessMode;
 import app.lightscout.ui.core.UiMessage;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
@@ -26,6 +29,14 @@ public class TestHostActivity extends AppCompatActivity implements NavigatorHost
 
     /** IF-29 calls in order, e.g. „statistics”, „readiness:CHECK”. */
     static final List<String> NAVIGATIONS = new CopyOnWriteArrayList<>();
+
+    /** The tests assert English texts, so the host always runs in English whatever the phone's language is. */
+    @Override
+    protected void attachBaseContext(Context base) {
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.ENGLISH);
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

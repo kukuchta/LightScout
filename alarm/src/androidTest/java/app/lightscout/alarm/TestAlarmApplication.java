@@ -1,6 +1,8 @@
 package app.lightscout.alarm;
 
 import android.app.Application;
+import android.content.Context;
+import android.content.res.Configuration;
 
 import app.lightscout.domain.alarm.AlarmCommand;
 import app.lightscout.domain.alarm.AlarmState;
@@ -21,6 +23,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -41,6 +44,14 @@ public class TestAlarmApplication extends Application implements AlarmRuntimePro
 
     private NotificationChannels channels;
     private AlarmRuntime runtime;
+
+    /** The tests assert English texts, so the application always runs in English whatever the phone's language is. */
+    @Override
+    protected void attachBaseContext(Context base) {
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.ENGLISH);
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
 
     @Override
     public synchronized AlarmRuntime alarmRuntime() {
