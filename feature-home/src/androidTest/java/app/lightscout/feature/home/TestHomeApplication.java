@@ -6,6 +6,8 @@ import app.lightscout.domain.port.Clock;
 import app.lightscout.domain.port.Callback;
 import app.lightscout.domain.port.FetchOutcome;
 import app.lightscout.domain.port.Result;
+import app.lightscout.domain.port.UpdateStore;
+import app.lightscout.domain.update.AppVersion;
 import app.lightscout.domain.entry.ValidationResult;
 import app.lightscout.domain.settings.SettingChange;
 import app.lightscout.domain.settings.Settings;
@@ -18,6 +20,7 @@ import app.lightscout.usecases.HistoryLoader;
 import app.lightscout.usecases.Segment;
 import app.lightscout.usecases.SettingsService;
 import app.lightscout.usecases.StatusRepository;
+import app.lightscout.usecases.update.UpdateService;
 import app.lightscout.domain.statistics.Period;
 
 import java.util.concurrent.Executor;
@@ -75,6 +78,45 @@ public class TestHomeApplication extends Application implements DependenciesProv
         }
     };
     final Clock clock = new DeviceFakes.SystemClockFake();
+    /** The real service on an inert store and source: the check is off and a version name "test" never checks. */
+    final UpdateService updates = new UpdateService(new UpdateStore() {
+        @Override
+        public boolean enabled() {
+            return false;
+        }
+
+        @Override
+        public void setEnabled(boolean enabled) {
+            // not needed
+        }
+
+        @Override
+        public java.time.Instant lastCheck() {
+            return null;
+        }
+
+        @Override
+        public AppVersion latest() {
+            return null;
+        }
+
+        @Override
+        public AppVersion lastPrompted() {
+            return null;
+        }
+
+        @Override
+        public void recordCheck(java.time.Instant checkedAt, AppVersion latest) {
+            // not needed
+        }
+
+        @Override
+        public void markPrompted(AppVersion version) {
+            // not needed
+        }
+    }, () -> {
+        throw new java.io.IOException("no network in a screen test");
+    }, "test");
 
     /** Fresh fakes for the next test. */
     void reset() {
@@ -102,6 +144,9 @@ public class TestHomeApplication extends Application implements DependenciesProv
                 }
                 if (type == SettingsService.class) {
                     return type.cast(settings);
+                }
+                if (type == UpdateService.class) {
+                    return type.cast(updates);
                 }
                 if (type == app.lightscout.domain.port.SupportPromptStore.class) {
                     return type.cast(new app.lightscout.domain.port.SupportPromptStore() {
