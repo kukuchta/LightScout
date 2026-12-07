@@ -66,8 +66,12 @@ public final class GlucoseChartView extends View {
 
     private static final Duration COVERAGE_TOLERANCE = Duration.ofMinutes(1);
     private static final int DEFAULT_HEIGHT_DP = 256;
-    private static final int PLOT_LEFT_DP = 16;   // card text inset; the 50 mg/dL captions are added to it
-    private static final int PLOT_RIGHT_DP = 42;
+    /** Readings, hour captions and value captions keep this distance from the view edges (system back gesture). */
+    private static final int DATA_INSET_DP = 12;
+    /** Gap between a value caption and the guide or grid line it sits on. */
+    private static final int CAPTION_GAP_DP = 3;
+    /** Extra room above the glucose area so the top caption never runs into the icon lane. */
+    private static final int CAPTION_ROOM_DP = 8;
     private static final int MARKER_ICON_DP = 24;
     private static final int CARBS_ICON_DP = 20;
     private static final Duration BG_CHECK_SHIFT = Duration.ofMinutes(15);
@@ -185,8 +189,7 @@ public final class GlucoseChartView extends View {
         palette = GlucoseRendering.palette(context);
         surfaceColor = resolveColor(com.google.android.material.R.attr.colorSurface,
                 ContextCompat.getColor(context, app.lightscout.ui.core.R.color.md_theme_surface));
-        offlineLabel = context.getString(R.string.s01_chart_older_offline);
-        labelPaint.setTextSize(labelSmallTextSize(context));
+        offlineLabel = context.getString(R.string.s01_chart_older_offline);        labelPaint.setTextSize(labelSmallTextSize(context));
         labelPaint.setColor(resolveColor(com.google.android.material.R.attr.colorOnSurfaceVariant,
                 ContextCompat.getColor(context, app.lightscout.ui.core.R.color.md_theme_onSurfaceVariant)));
         labelPaint.setTextAlign(Paint.Align.CENTER);
@@ -232,8 +235,8 @@ public final class GlucoseChartView extends View {
             @Override
             public boolean onScale(ScaleGestureDetector detector) {
                 scaling = true;
-                float left = plotLeftPx();
-                float width = Math.max(1f, getWidth() - left - dp(PLOT_RIGHT_DP));
+                float left = dataLeftPx();
+                float width = dataWidthPx();
                 viewport = ChartViewportRules.zoom(viewport, detector.getScaleFactor(),
                         (detector.getFocusX() - left) / width, now);
                 viewportChanged(true);
@@ -710,7 +713,7 @@ public final class GlucoseChartView extends View {
 
     /** Pans so the content follows the finger: a positive (rightward) move shows older readings. */
     private void panByPixels(float dxPx) {
-        float plotWidth = Math.max(1f, plot.width());
+        float plotWidth = dataWidthPx();
         long movementMs = Math.round(viewport.span().toMillis() * (double) dxPx / plotWidth);
         if (movementMs == 0) {
             return;
@@ -724,7 +727,7 @@ public final class GlucoseChartView extends View {
     }
 
     private boolean startFling(float velocityX) {
-        flingMillisPerPx = viewport.span().toMillis() / (double) Math.max(1f, plot.width());
+        flingMillisPerPx = viewport.span().toMillis() / (double) dataWidthPx();
         Instant oldestEnd = now.minus(ChartViewportRules.MAX_HISTORY).plus(viewport.span());
         int olderPx = boundPixels(Duration.between(oldestEnd, viewport.end()));
         int newerPx = boundPixels(Duration.between(viewport.end(), now));
@@ -859,17 +862,33 @@ public final class GlucoseChartView extends View {
         return readingBottom;
     }
 
-    /** Left plot edge: the 16 dp card inset, then room for the widest caption ("600") and a 5 dp gap. */
-    private float plotLeftPx() {
-        return dp(PLOT_LEFT_DP) + labelPaint.measureText("000") + dp(5);
+    /** Left edge of the time axis: the plot runs to the view edges, the data keeps a small inset. */
+    private float dataLeftPx() {
+        return dp(DATA_INSET_DP);
+    }
+
+    private float dataRightPx() {
+        return Math.max(dataLeftPx() + 1f, getWidth() - dp(DATA_INSET_DP));
+    }
+
+    private float dataWidthPx() {
+        return dataRightPx() - dataLeftPx();
+    }
+
+    /** Window shades run to the view edges: beyond the data inset they still stand for older or newer time. */
+    private float shadeX(float x) {
+        if (x <= dataLeftPx()) {
+            return plot.left;
+        }
+        return x >= dataRightPx() ? plot.right : x;
     }
 
     private void rebuildGeometry() {
         if (getWidth() <= 0 || getHeight() <= 0) {
             return;
         }
-        float left = plotLeftPx();
-        float right = Math.max(left + dp(40), getWidth() - dp(PLOT_RIGHT_DP));
+        float left = 0f;
+        float right = Math.max(dp(80), getWidth());
         float top = dp(16) + digitHeightPx() + dp(5);
         float bottom = Math.max(top + dp(40), getHeight() - plotBottomInsetPx());
         plot.set(left, top, right, bottom);
@@ -886,7 +905,7 @@ public final class GlucoseChartView extends View {
         // scale maps into what is left, 4 dp clear of the 24 dp icons. Bands shrink on very short charts so the
         // glucose area keeps at least 60 % of the plot.
         laneBand = Math.min(dp(34f), plot.height() * 0.2f);
-        readingTop = plot.top + laneBand;
+        readingTop = plot.top + laneBand + Math.min(dp(CAPTION_ROOM_DP), plot.height() * 0.05f);
         readingBottom = plot.bottom - laneBand;
         for (Reading reading : visibleReadings) {
             visiblePoints.add(new ReadingPoint(reading.sgv(), xFor(reading.time()),
@@ -901,7 +920,7 @@ public final class GlucoseChartView extends View {
                 boolean bgPoint = entry.type() == EntryType.BG_CHECK && entry.glucose() != null;
                 // A blood-glucose check is a red dot at its value, shifted 15 minutes later so it does not sit on
                 // the CGM dot of the same moment; its drop icon sits in the bottom lane, next to the carbs icons.
-                float x = bgPoint ? Math.min(plot.right, xFor(entry.time().plus(BG_CHECK_SHIFT)))
+                float x = bgPoint ? Math.min(dataRightPx(), xFor(entry.time().plus(BG_CHECK_SHIFT)))
                         : xFor(entry.time());
                 float circleY = bgPoint ? scale.y(entry.glucose(), readingTop, readingBottom) : Float.NaN;
                 float y = bgPoint || entry.type() == EntryType.CARBS ? plot.bottom - laneBand / 2f
@@ -913,14 +932,14 @@ public final class GlucoseChartView extends View {
         }
         windowDraws.clear();
         for (WindowState state : windowStates) {
-            float windowLeft = Math.max(plot.left, xFor(state.from()));
-            float windowRight = Math.min(plot.right, xFor(state.to()));
+            float windowLeft = shadeX(xFor(state.from()));
+            float windowRight = shadeX(xFor(state.to()));
             if (state.state() == SegmentState.LOADING) {
                 unpreparedCacheRanges.clear();
                 findUnpreparedCacheRanges(state.from(), state.to(), unpreparedCacheRanges);
                 for (Window gap : unpreparedCacheRanges) {
                     windowDraws.add(new WindowDraw(SegmentState.LOADING,
-                            Math.max(plot.left, xFor(gap.from())), Math.min(plot.right, xFor(gap.to())),
+                            shadeX(xFor(gap.from())), shadeX(xFor(gap.to())),
                             true, false));
                 }
                 windowDraws.add(new WindowDraw(SegmentState.LOADING, windowLeft, windowRight, false, true));
@@ -929,8 +948,8 @@ public final class GlucoseChartView extends View {
             }
         }
         for (WindowState state : cacheWindowStates) {
-            windowDraws.add(new WindowDraw(state.state(), Math.max(plot.left, xFor(state.from())),
-                    Math.min(plot.right, xFor(state.to())), true, false));
+            windowDraws.add(new WindowDraw(state.state(), shadeX(xFor(state.from())),
+                    shadeX(xFor(state.to())), true, false));
         }
         rebuildTicks();
         rebuildMessageLines();
@@ -949,7 +968,7 @@ public final class GlucoseChartView extends View {
         }
         float minimumTickSpacing = labelPaint.measureText("00") + dp(6);
         for (ChartTimeAxis.HourTick tick : ChartTimeAxis.nonOverlappingHourTicks(
-                viewport, zone, plot.left, plot.width(), minimumTickSpacing)) {
+                viewport, zone, dataLeftPx(), dataWidthPx(), minimumTickSpacing)) {
             hourTicks.add(new HourTick(tick.x(), tick.label()));
         }
     }
@@ -957,11 +976,11 @@ public final class GlucoseChartView extends View {
     /** Faint dashed reference lines: every 50 mg/dL in the visible scale and every full hour in the viewport. */
     private void drawReferenceGrid(Canvas canvas) {
         int first = (int) (Math.ceil(scale.minMgdl() / 50.0) * 50);
-        labelPaint.setTextAlign(Paint.Align.RIGHT);
+        labelPaint.setTextAlign(Paint.Align.LEFT);
         for (int value = first; value <= scale.maxMgdl(); value += 50) {
             float y = scale.y(value, readingTop, readingBottom);
-            canvas.drawText(Integer.toString(value), plot.left - dp(5), y + labelPaint.getTextSize() / 3f,
-                    labelPaint);
+            // The caption sits on the plot, just above its line.
+            canvas.drawText(Integer.toString(value), dataLeftPx(), y - dp(CAPTION_GAP_DP), labelPaint);
             if (value == lowMgdl || value == highMgdl) {
                 continue;   // the labelled guide is drawn there
             }
@@ -1013,9 +1032,9 @@ public final class GlucoseChartView extends View {
         canvas.drawLine(plot.left, y, plot.right, y, guide);
         int labelColor = labelPaint.getColor();
         labelPaint.setColor(guide.getColor());
-        labelPaint.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText(value == lowMgdl ? lowLabel : highLabel, plot.right + dp(5),
-                y + labelPaint.getTextSize() / 3f, labelPaint);
+        labelPaint.setTextAlign(Paint.Align.RIGHT);
+        canvas.drawText(value == lowMgdl ? lowLabel : highLabel, dataRightPx(), y - dp(CAPTION_GAP_DP),
+                labelPaint);
         labelPaint.setTextAlign(Paint.Align.CENTER);
         labelPaint.setColor(labelColor);
     }
@@ -1483,7 +1502,7 @@ public final class GlucoseChartView extends View {
     private float xFor(Instant time) {
         double elapsed = Duration.between(viewport.end().minus(viewport.span()), time).toNanos();
         double fraction = elapsed / viewport.span().toNanos();
-        return plot.left + (float) (fraction * plot.width());
+        return dataLeftPx() + (float) (fraction * dataWidthPx());
     }
 
     private int readingColor(int value) {

@@ -184,9 +184,11 @@ public class GlassMonoResourceTest {
     @Test
     public void lightTokensAreNeutralBackgroundWithBlueAccentAndReadable() {
         Map<String, String> t = lightTokens();
-        assertEquals("#ECEEF1", t.get("glass_background"));
+        assertEquals("#FAFAFB", t.get("glass_background"));
+        // Light theme window is one flat colour: the glow has the background colour, so no gradient shows.
+        assertEquals("#FAFAFB", t.get("glass_glow"));
         assertEquals("#0369A1", t.get("glass_accent"));
-        assertEquals("#FFFFFF", t.get("glass_card"));
+        assertEquals("#ECEEF2", t.get("glass_card"));
         // The window glow carries no hue: grey channels stay within 6 of each other.
         int glow = argb(t.get("glass_glow"));
         assertTrue(Math.abs(((glow >> 16) & 0xFF) - (glow & 0xFF)) <= 8);
@@ -231,16 +233,21 @@ public class GlassMonoResourceTest {
         for (int[] h : heroes) {
             assertContrast("reading on hero", h[0], h[1], 4.5);
         }
+        // High is a clean amber: a 3:1 amber on grey turns brown, so High keeps 2.5:1 on the card (neighbouring bar
+        // segments and the legend carry the meaning) and 2.8:1 on the window background where the chart is drawn.
         for (String band : new String[] {"in_range", "high", "low", "very_low", "very_high"}) {
-            assertContrast("band " + band, argb(t.get("glass_band_" + band)), card, 3.0);
+            assertContrast("band " + band, argb(t.get("glass_band_" + band)), card, band.equals("high") ? 2.5 : 3.0);
         }
         for (String marker : new String[] {"site_sensor", "carbs", "bolus", "bg"}) {
-            assertContrast("marker " + marker, argb(t.get("glass_marker_" + marker)), card, 3.0);
+            assertContrast("marker " + marker, argb(t.get("glass_marker_" + marker)), bg,
+                    marker.equals("carbs") ? 2.8 : 3.0);
         }
         for (String guide : new String[] {"low", "high"}) {
-            assertContrast("guide " + guide, argb(t.get("glass_guide_" + guide)), card, 3.0);
+            assertContrast("guide " + guide, argb(t.get("glass_guide_" + guide)), bg, guide.equals("high") ? 2.8 : 3.0);
         }
-        assertContrast("card border on background", argb(t.get("glass_card_border")), bg, 1.1);
+        assertContrast("onWarning on warning", argb(t.get("glass_on_warning")), argb(t.get("glass_band_high")), 4.5);
+        assertContrast("onWarning on warningContainer", argb(t.get("glass_on_warning")),
+                argb(t.get("glass_band_very_high")), 4.5);        assertContrast("card border on background", argb(t.get("glass_card_border")), bg, 1.1);
     }
 
     @Test

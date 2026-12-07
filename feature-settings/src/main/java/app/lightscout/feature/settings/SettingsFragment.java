@@ -32,6 +32,7 @@ import app.lightscout.domain.settings.Settings;
 import app.lightscout.domain.settings.ThemeMode;
 import app.lightscout.ui.core.AppInfo;
 import app.lightscout.ui.core.ConnectionMode;
+import app.lightscout.ui.core.Dependencies;
 import app.lightscout.ui.core.EdgeToEdgeInsets;
 import app.lightscout.ui.core.NavResults;
 import app.lightscout.ui.core.ReadinessMode;
@@ -52,7 +53,7 @@ import com.google.android.material.color.MaterialColors;
 import java.util.concurrent.Executor;
 
 /** S-04 Settings surface. Rows only call use cases and IF-29; persistence is owned by the use cases. */
-public final class SettingsFragment extends Fragment {
+public final class SettingsFragment extends Fragment implements SettingsViewModelOwner {
 
     private SettingsViewModel viewModel;
     private LinearLayout content;
@@ -71,16 +72,21 @@ public final class SettingsFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        var dependencies = SettingsHost.dependencies(this);
+        Dependencies dependencies = SettingsHost.dependencies(this);
+        io = dependencies.ioExecutor();
+        updates = dependencies.get(UpdateService.class);
+        viewModel = createViewModel(this, dependencies);
+    }
+
+    /** The settings view model of a screen of this graph; S-04 and S-15 each hold one and both follow the store. */
+    static SettingsViewModel createViewModel(Fragment owner, Dependencies dependencies) {
         SettingsService settings = dependencies.get(SettingsService.class);
         AlarmActions alarmActions = dependencies.get(AlarmActions.class);
         ConnectionService connection = dependencies.get(ConnectionService.class);
         ReadinessChecker readiness = dependencies.get(ReadinessChecker.class);
         Executor ioExecutor = dependencies.ioExecutor();
-        io = ioExecutor;
-        updates = dependencies.get(UpdateService.class);
         AppInfo appInfo = dependencies.appInfo();
-        viewModel = new ViewModelProvider(this, new ViewModelProvider.Factory() {
+        return new ViewModelProvider(owner, new ViewModelProvider.Factory() {
             @NonNull
             @Override
             public <T extends ViewModel> T create(@NonNull Class<T> modelClass,
@@ -167,7 +173,8 @@ public final class SettingsFragment extends Fragment {
         }
     }
 
-    SettingsViewModel viewModel() {
+    @Override
+    public SettingsViewModel viewModel() {
         return viewModel;
     }
 
@@ -205,17 +212,8 @@ public final class SettingsFragment extends Fragment {
         addValueRow(R.string.s04_no_data_after,
                 getString(R.string.s04_value_min, settings.noDataMinutes()), SettingKey.NO_DATA_MINUTES,
                 state.loaded());
-        addValueRow(R.string.s04_low_snooze,
-                getString(R.string.s04_value_min, settings.lowSnoozeMin()), SettingKey.LOW_SNOOZE, state.loaded());
-        addValueRow(R.string.s04_urgent_low_snooze,
-                getString(R.string.s04_value_min, settings.urgentLowSnoozeMin()),
-                SettingKey.URGENT_LOW_SNOOZE, state.loaded());
-        addValueRow(R.string.s04_high_snooze,
-                getString(R.string.s04_value_min, settings.highSnoozeMin()), SettingKey.HIGH_SNOOZE,
-                state.loaded());
-        addValueRow(R.string.s04_no_data_snooze,
-                getString(R.string.s04_value_min, settings.noDataSnoozeMin()), SettingKey.NO_DATA_SNOOZE,
-                state.loaded());
+        addLinkRow(R.string.s04_snooze_times, "", false, true, this::navigateToSnoozeTimes);
+        addLinkRow(R.string.s04_alarm_sounds, "", false, true, this::navigateToAlarmSounds);
 
         addHeader(R.string.s04_header_consumables);
         addValueRow(R.string.s04_site_lifetime,
@@ -480,6 +478,22 @@ public final class SettingsFragment extends Fragment {
         }
         navigating = true;
         SettingsHost.navigator(this).openConnection(ConnectionMode.EDIT);
+    }
+
+    private void navigateToAlarmSounds() {
+        if (navigating) {
+            return;
+        }
+        navigating = true;
+        NavHostFragment.findNavController(this).navigate(R.id.action_settings_to_alarmSounds);
+    }
+
+    private void navigateToSnoozeTimes() {
+        if (navigating) {
+            return;
+        }
+        navigating = true;
+        NavHostFragment.findNavController(this).navigate(R.id.action_settings_to_snoozeTimes);
     }
 
     private void navigateToReadiness() {

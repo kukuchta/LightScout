@@ -430,6 +430,23 @@ public class ResourcesTest {
     }
 
     @Test
+    public void chartHasNoCardAndRunsEdgeToEdge() throws Exception {
+        Element card = style(parse(new File(RES, "values/chart_styles.xml")), "Widget.LightScout.HomeChart.Card");
+        Map<String, String> items = new LinkedHashMap<>();
+        NodeList nodes = card.getElementsByTagName("item");
+        for (int i = 0; i < nodes.getLength(); i++) {
+            Element item = (Element) nodes.item(i);
+            items.put(item.getAttribute("name"), item.getTextContent());
+        }
+        assertEquals("transparent fill", "@android:color/transparent", items.get("cardBackgroundColor"));
+        assertEquals("no outline", "0dp", items.get("strokeWidth"));
+        assertEquals("square corners", "@style/ShapeAppearance.LightScout.HomeChart", items.get("shapeAppearance"));
+        Element host = byId(parse(new File(RES, "layout/fragment_home.xml")), "@+id/s01_chart_host");
+        assertEquals("cancels the 16 dp page padding on both sides", "-16dp",
+                host.getAttribute("android:layout_marginHorizontal"));
+    }
+
+    @Test
     public void chartRetainsBasalDataButHasNoBasalDrawingAndReusesExactDoseFormatter() throws Exception {
         String chart = Files.readString(new File(
                 "src/main/java/app/lightscout/feature/home/GlucoseChartView.java").toPath());

@@ -464,12 +464,15 @@ public final class HomeFragment extends Fragment {
                 : Formatters.consumableAge(requireContext(), counter.age()));
         int label = R.string.s01_counter_ok;
         int color = MaterialColors.getColor(statusText, com.google.android.material.R.attr.colorOnSurface);
+        int iconColor = color;
         if (counter.state() == CounterPresentation.State.CHANGE_SOON) {
+            // Replace soon: neutral text, the amber is carried by the warning icon only (dark amber text reads brown).
             label = R.string.s01_counter_replace_soon;
-            color = statusColor(false);
+            iconColor = color(app.lightscout.ui.core.R.color.glass_band_high);
         } else if (counter.state() == CounterPresentation.State.EXPIRED) {
             label = R.string.s01_counter_expired;
             color = statusColor(true);
+            iconColor = color;
         } else if (counter.state() == CounterPresentation.State.LOADING) {
             label = R.string.s01_counter_loading;
             color = MaterialColors.getColor(statusText, com.google.android.material.R.attr.colorOnSurfaceVariant);
@@ -487,7 +490,11 @@ public final class HomeFragment extends Fragment {
         if (counter.state() == CounterPresentation.State.CHANGE_SOON
                 || counter.state() == CounterPresentation.State.EXPIRED) {
             icon.setImageResource(R.drawable.ic_s01_counter_warning);
-            icon.setImageTintList(ColorStateList.valueOf(color));
+            icon.setImageTintList(ColorStateList.valueOf(iconColor));
+            icon.setVisibility(View.VISIBLE);
+        } else if (counter.state() == CounterPresentation.State.NORMAL) {
+            icon.setImageResource(R.drawable.ic_s01_counter_ok);
+            icon.setImageTintList(ColorStateList.valueOf(color(app.lightscout.ui.core.R.color.glass_band_in_range)));
             icon.setVisibility(View.VISIBLE);
         } else {
             icon.setVisibility(View.GONE);
@@ -1044,10 +1051,11 @@ public final class HomeFragment extends Fragment {
         age.setText(s.age() == null ? getString(HomeCopy.emptyMessage(s.emptyMessage()))
                 : Formatters.readingAge(requireContext(), s.age()));
         FreshnessPresentation freshness = FreshnessPresentation.from(s);
-        // D-151: the age is amber only while the track is orange (a missed check), red when there is no data.
+        // D-151: the age is emphasised only while the track is amber (a missed check), red when there is no data.
+        // Emphasis is the primary text colour: dark amber text reads brown, the amber stays on the track.
         age.setTextColor(s.stale() ? statusColor(true)
                 : freshness.phase() == FreshnessPresentation.Phase.MISSED
-                ? statusColor(false) : onSurfaceVariant);
+                ? color(app.lightscout.ui.core.R.color.glass_text) : onSurfaceVariant);
 
         if (s.iob() == null) {
             iob.setVisibility(View.GONE);
@@ -1083,7 +1091,8 @@ public final class HomeFragment extends Fragment {
                 break;
             case NONE:
                 glassPill(app.lightscout.ui.core.R.color.glass_range_pill_in_range_bg,
-                        app.lightscout.ui.core.R.color.glass_range_pill_in_range_text, 0);
+                        app.lightscout.ui.core.R.color.glass_range_pill_in_range_text,
+                        app.lightscout.ui.core.R.color.glass_range_pill_in_range_border);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown range label: " + label);

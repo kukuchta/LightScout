@@ -23,6 +23,8 @@ import app.lightscout.domain.port.ReminderStateStore;
 import app.lightscout.domain.port.SettingsStore;
 import app.lightscout.domain.port.SupportPromptStore;
 import app.lightscout.domain.port.UpdateSource;
+import app.lightscout.domain.port.AlarmSoundStore;
+import app.lightscout.domain.port.AudioSourcePort;
 import app.lightscout.domain.port.UpdateStore;
 import app.lightscout.nightscout.GitHubReleaseSource;
 import app.lightscout.monitor.BootCountCheck;
@@ -42,6 +44,7 @@ import app.lightscout.platform.log.PlatformLogger;
 import app.lightscout.platform.manufacturer.BuildManufacturerDetector;
 import app.lightscout.platform.readiness.AndroidReadinessProbe;
 import app.lightscout.platform.readiness.DefaultReadinessChecker;
+import app.lightscout.platform.sound.AndroidAudioSource;
 import app.lightscout.storage.StorageFactory;
 import app.lightscout.usecases.AlarmActions;
 import app.lightscout.usecases.alarm.AlarmStateMemory;
@@ -181,6 +184,23 @@ final class AndroidComponents implements ContainerComponents {
     }
 
     @Override
+    public AlarmSoundStore alarmSoundStore() {
+        return storage().alarmSounds();
+    }
+
+    @Override
+    public AudioSourcePort audioSource() {
+        return new AndroidAudioSource(app);
+    }
+
+    @Override
+    public app.lightscout.domain.port.SoundPreview soundPreview(java.util.function.BooleanSupplier alarmRinging) {
+        return new app.lightscout.platform.sound.SoundPreviewPlayer(app,
+                new DeferredStores.SoundResolver(() -> storage().alarmSoundResolver()), alarmRinging,
+                androidx.core.content.ContextCompat.getMainExecutor(app));
+    }
+
+    @Override
     public UpdateSource updateSource() {
         return new GitHubReleaseSource();
     }
@@ -215,8 +235,9 @@ final class AndroidComponents implements ContainerComponents {
     public AlarmRuntimeHandle alarmRuntime(Supplier<AlarmActions> alarmActions, AlarmStateStore alarmStateStore,
                                            AlarmStateMemory alarmMemory, NotificationChannels channels,
                                            Executor monitorExecutor) {
+        // DCR-51: the sound preferences open on the first alarm start, on the player thread, not while this is wired
         AlarmRuntime runtime = new AlarmRuntime(app, alarmActions, alarmStateStore, alarmMemory, channels, clock,
-                logger, monitorExecutor);
+                logger, monitorExecutor, new DeferredStores.SoundResolver(() -> storage().alarmSoundResolver()));
         return new AlarmRuntimeHandle(runtime, runtime, () -> {
             AlarmView view = runtime.screen().current();
             return view == null ? null : view.type();
