@@ -11,5 +11,12 @@
         <!-- Let the enclosing translucent card show through, including its actual background. -->
         <item name="colorSurface">@android:color/transparent</item>
     </style>
-    <style name="Widget.LightScout.HomeChart.Card" parent="Widget.LightScout.Glass.Card" />
+    <style name="ShapeAppearance.LightScout.HomeChart" parent="ShapeAppearance.Material3.Corner.None" />
+    <!-- No card: the chart lies on the window background, edge to edge. The host stays a MaterialCardView only to
+         keep its measuring and the tooltip's bounds. -->
+    <style name="Widget.LightScout.HomeChart.Card" parent="Widget.LightScout.Glass.Card">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.LightScout.HomeChart</item>
+    </style>
 </resources>

@@ -695,7 +695,7 @@ public class GlucoseChartViewDeviceTest {
 
         scenario.onActivity(activity -> {
             float density = activity.getResources().getDisplayMetrics().density;
-            int sampleX = Math.round(chart.plotBounds().left + 12 * density);   // inside the plot, right of the captions
+            int sampleX = Math.round(chart.plotBounds().left + 48 * density);   // inside the plot, right of the value captions
             // In the target-range band (no tint beyond the guides), between two dashed reference lines (50, 100, 150).
             int sampleY = Math.round(GlucoseRendering.scaleFor(List.of())
                     .y(125, chart.readingTopPx(), chart.readingBottomPx()));

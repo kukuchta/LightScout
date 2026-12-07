@@ -65,10 +65,12 @@
     <color name="glass_band_low">#FB7185</color>
     <color name="glass_band_very_low">#EF4444</color>
     <color name="glass_band_very_high">#D97706</color>
+    <color name="glass_on_warning">#0E1013</color>
 
     <!-- Range pill on Home (mockup status-pill): band colour at 16 % behind light band text. -->
     <color name="glass_range_pill_in_range_bg">#2934D399</color>
     <color name="glass_range_pill_in_range_text">#A7F3D0</color>
+    <color name="glass_range_pill_in_range_border">#6634D399</color>
     <color name="glass_range_pill_high_bg">#1FFFFFFF</color>
     <color name="glass_range_pill_high_text">#FDE68A</color>
     <color name="glass_range_pill_low_bg">#1FFFFFFF</color>

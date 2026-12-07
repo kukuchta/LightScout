@@ -243,6 +243,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:minHeight="160dp"
+                android:layout_marginHorizontal="-16dp"
                 android:layout_marginTop="8dp">
                 <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
                     <app.lightscout.feature.home.GlucoseChartView
@@ -254,7 +255,7 @@
                         style="@style/Widget.LightScout.Home.CounterAction"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:layout_gravity="top|end"
+                        android:layout_gravity="center_vertical|end"
                         android:layout_margin="8dp"
                         android:contentDescription="@string/s01_now_chip_cd"
                         app:icon="@drawable/ic_s01_now"

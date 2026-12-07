@@ -135,9 +135,9 @@
         <item name="colorOutlineVariant">@color/glass_surface_container_highest</item>
 
         <item name="warning">@color/glass_band_high</item>
-        <item name="onWarning">@color/glass_background</item>
+        <item name="onWarning">@color/glass_on_warning</item>
         <item name="warningContainer">@color/glass_band_very_high</item>
-        <item name="onWarningContainer">@color/glass_background</item>
+        <item name="onWarningContainer">@color/glass_on_warning</item>
 
         <item name="android:windowBackground">@drawable/glass_background</item>
 
