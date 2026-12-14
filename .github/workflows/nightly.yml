@@ -1,5 +1,5 @@
-# Nightly: every night, only when master has a commit without a nightly build yet (checked by commit SHA, so an
-# unchanged commit never gets a second tag). Builds the separate app "LightScout Nightly" (app.lightscout.nightly),
+# Nightly: every night, only when master has a commit without a nightly release yet (checked by commit SHA, so an
+# unchanged commit never gets a second release). Builds the separate app "LightScout Nightly" (app.lightscout.nightly),
 # signs it with the nightly key and publishes a pre-release. Keeps the newest 5 nightly releases.
 name: Nightly
 
@@ -27,6 +27,8 @@ jobs:
 
       - name: Decide whether to build
         id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           SHA=$(git rev-parse --short=7 HEAD)
           DATE=$(date -u +%Y%m%d)
@@ -36,8 +38,8 @@ jobs:
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${BASE}-nightly.${DATE}.${SHA}" >> "$GITHUB_OUTPUT"
           echo "suffix=-nightly.${DATE}.${SHA}" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" > /dev/null 2>&1; then
-            echo "Commit ${SHA} already has a nightly build (${TAG}), skipping."
+          if gh release view "${TAG}" > /dev/null 2>&1; then
+            echo "Commit ${SHA} already has a nightly release (${TAG}), skipping."
             echo "build=false" >> "$GITHUB_OUTPUT"
           else
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -89,10 +91,8 @@ jobs:
             echo "SHA-256 of the APK: \`$(cut -d' ' -f1 "$APK.sha256")\`"
             echo "Signing certificate SHA-256: \`${CERT}\`"
           } > notes.md
-          git tag "${{ steps.meta.outputs.tag }}" HEAD
-          git push origin "${{ steps.meta.outputs.tag }}"
           gh release create "${{ steps.meta.outputs.tag }}" "$APK" "$APK.sha256" \
-            --prerelease --title "Nightly ${VERSION}" --notes-file notes.md
+            --target "$(git rev-parse HEAD)" --prerelease --title "Nightly ${VERSION}" --notes-file notes.md
 
       - name: Keep the newest 5 nightly releases
         if: steps.meta.outputs.build == 'true'
